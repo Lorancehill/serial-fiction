@@ -10,10 +10,15 @@ She can hope. She can try his name. The two knocks alone can no longer tell her 
 
 ## What it helps with
 
+- **A hidden throughline.** Give each arc its own goal while earlier choices keep changing the options available at the end.
+- **Narrative misdirection.** Test what the prose actually says against what a reader may infer about a voice, an identity, or the order of events.
+- **Montage.** Intercut urgent tasks, compress a routine, or place two scenes years apart side by side. Keep physical time and information flow coherent.
 - **Foreshadowing.** Trace a reveal to a passage readers actually saw. Revisit conclusions when their setup disappears.
 - **Continuity.** Separate private plans, reader evidence, and each character's beliefs. Carry injuries, possessions, promises, and changes in trust across chapters.
-- **Voice and atmosphere.** Use the author's edits to learn when to linger, what to leave unsaid, and which details a character would notice.
+- **Voice and atmosphere.** Use the author's edits to learn what a character notices. Turn a familiar sound into dread, grief, or relief by changing what the listener expects.
 - **Action.** Keep track of space, timing, occupied hands, and an opponent with a plan. Slow down when someone makes a costly choice.
+
+See [Room Six](examples/room-six.md) for a short horror scene, a second reading, and a three-volume plan that keeps the central conflict hidden.
 
 ## Get started
 
@@ -25,7 +30,7 @@ Create a custom Gem in [Gemini](https://gemini.google.com/). Paste the contents 
 
 ### Local agents
 
-For a client that discovers project skills under `.agents/skills/`, copy [SKILL.md](SKILL.md) and the [references](references/continuity.md) directory into `.agents/skills/serial-fiction/` in your writing project. See the skill guides for [Antigravity](https://antigravity.google/docs/skills/) and [Gemini CLI](https://geminicli.com/docs/cli/skills/).
+For a client that discovers project skills under `.agents/skills/`, copy [SKILL.md](SKILL.md) and the entire [references directory](references/) into `.agents/skills/serial-fiction/` in your writing project. When updating, replace both together. See the skill guides for [Antigravity](https://antigravity.google/docs/skills/) and [Gemini CLI](https://geminicli.com/docs/cli/skills/).
 
 From a local clone of this repository, set `book` to an existing writing project. This Bash example stops if the destination already exists.
 
@@ -60,8 +65,10 @@ Save your accepted chapters and the latest handoff yourself. In a fresh session,
 | --- | --- |
 | [SKILL.md](SKILL.md) | Task selection and author control |
 | [Continuity and payoff](references/continuity.md) | Evidence, revisions, and reusable handoff notes |
+| [Narrative order and misdirection](references/narration.md) | Narrator reliability, dual readings, time jumps, and montage |
 | [Scene craft](references/scenes.md) | Dialogue, emotional detail, setting, and action |
-| [Test cases](tests/cases.md) | Eight prompts for checking behavior |
+| [Test cases](tests/cases.md) | Prompts for checking behavior across both formats |
+| [Research notes](docs/narrative-design.md) | Sources and design decisions behind the narrative techniques |
 | [Design sources](docs/sources.md) | Related projects, interviews, and research |
 
 ## Contributing

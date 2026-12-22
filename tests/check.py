@@ -15,7 +15,7 @@ def require(condition, message):
 
 def check():
     subprocess.run([sys.executable, str(ROOT / "tools/build_gem.py"), "--check"], check=True)
-    for name in ("SKILL.md", "references/continuity.md", "references/scenes.md",
+    for name in ("SKILL.md", "references/continuity.md", "references/scenes.md", "references/narration.md",
                  "Gemini-Gem.txt", "README.md", "LICENSE", "tests/cases.md"):
         require((ROOT / name).is_file(), f"Missing file: {name}")
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
@@ -26,6 +26,11 @@ def check():
     require(fields.get("description", "").strip(), "Missing description")
     gem = (ROOT / "Gemini-Gem.txt").read_text(encoding="utf-8")
     require(gem.strip() and "references/" not in gem, "Gem must be self-contained")
+    for path in (ROOT / "references").rglob("*.md"):
+        relative = path.relative_to(ROOT).as_posix()
+        require(skill.count(f"]({relative})") == 1, f"Expected one skill link to {relative}")
+        chapter = path.read_text(encoding="utf-8").strip()
+        require(chapter and gem.count(chapter) == 1, f"Missing or duplicate Gem section: {relative}")
     docs = [ROOT / "SKILL.md", ROOT / "README.md"]
     for folder in ("references", "examples", "docs", "tests"):
         docs.extend((ROOT / folder).rglob("*.md"))
@@ -35,7 +40,8 @@ def check():
             if target.startswith(("https://", "http://", "#")):
                 continue
             path = (doc.parent / target.split("#")[0]).resolve()
-            require(ROOT in path.parents and path.is_file(), f"{doc.name}: {target}")
+            exists = path.is_dir() if target.endswith("/") else path.is_file()
+            require(ROOT in path.parents and exists, f"{doc.name}: {target}")
             if doc.name == "SKILL.md" or ROOT / "references" in doc.parents:
                 require(ROOT / "references" in path.parents,
                         f"Dependency outside installable skill: {target}")

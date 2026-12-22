@@ -1,5 +1,15 @@
 # Continuity and payoff
 
+## Follow the book across arcs
+
+For a new serial, identify the pressure that survives the opening problem. Privately ask which choice, relationship, or unanswered question the ending will have to confront. If the ending is open, track the tension and leave its answer undecided. In an existing book, label an inferred throughline as a proposal until the author adopts it.
+
+- **First encounter.** Give the opening a concrete desire, obstacle, and consequence a new reader can follow. Let an early decision set the deeper problem in motion, even if its significance stays hidden. A secret can explain an event later. It cannot supply missing motivation for the scene the reader is in now.
+- **At a turn or volume boundary.** Trace a short chain from an earlier choice to the options it changes now. What did the apparent victory settle? What obligation, opportunity, or loss survives it? A subplot can change a plan, a resource, or a relationship long before anyone sees the connection. Keep its participants' own aims intact.
+- **Approaching the ending.** Work backward from the decisive act. Check that the person who acts has the means, knowledge, and reason to do it. Resolve the opening promise at the level it was made, even if the reader's explanation changes. An intentionally open ending can show the cost of a choice while leaving its ultimate outcome unknown.
+
+During a structural audit, remove a major turn in imagination. Which later choice becomes impossible, easier, or less painful? If nothing changes, look for a missing consequence. A recurring image may carry theme without carrying plot. Preserve interludes, comic relief, and ordinary life. For an intentionally episodic book, follow the agreed cumulative change without inventing a hidden conspiracy.
+
 ## Recover the current scene
 
 Work from the supplied manuscript or the story files the author has made available. State the scope of an audit when chapters are missing. An unseen event is unverified. Dialogue can record a lie, a guess, or a misheard word.
@@ -22,7 +32,7 @@ Test the limits of perception. Through a closed door, two knocks might be audibl
 
 Track each active thread as planned, planted, developed, partly resolved, resolved, or retired. Record the supporting passage for each transition. A proposed payoff stays provisional until accepted.
 
-When the author deletes the only setup, return the thread to planning or retire it. Check dependent deductions, dialogue, and actions. If independent evidence survives, withdraw only the unsupported part. If the passage is simply unavailable, mark it unverified.
+When the author deletes the only setup, return the thread to planning or retire it. Check dependent deductions, dialogue, and actions. Follow the change through later arcs until the chain has independent support again. For a reordered scene, also check whether readers and characters still learn each fact in time. If independent evidence survives, withdraw only the unsupported part. If the passage is simply unavailable, mark it unverified.
 
 For unpublished chapters, suggest a small earlier addition. For published chapters, prefer fresh evidence or a later reveal. Avoid inventing a convenient memory. When the solution changes, preserve published facts and identify any remaining conflicts.
 
@@ -34,8 +44,8 @@ On acceptance or request, produce a compact replacement for the current note. Ca
 
 - **Version and endpoint** — accepted revision, time, place, last action, viewpoint, and constraints.
 - **People** — immediate goals, knowledge or mistaken beliefs with sources, injuries, possessions, and changes in trust.
-- **Reader evidence** — thread ID, location, short quotation, apparent meaning, and remaining uncertainty. Background notes without evidence of disclosure belong with private context.
-- **Private author notes** — matching ID, truth or open question, status, trigger, missing evidence, and likely consequence. In spoiler-free mode, omit these notes and remind the author to preserve their separate private copy.
+- **Reader evidence** — thread ID, location, short quotation, apparent meaning, and remaining uncertainty. Include the current visible goal and any promise already fulfilled. Background notes without evidence of disclosure belong with private context.
+- **Private author notes** — keep the throughline in one compact entry. Record the underlying pressure, last accepted turning point and source, changed options, open end question, and next proposed intersection. Keep plans distinct from accepted facts. For active clues, record ID, truth or open question, status, trigger, missing evidence, and likely consequence. For a deliberate misreading, save the literal anchor and the inference it invites. In spoiler-free mode, omit the entire private section and remind the author to keep their private copy.
 - **Voice and open checks** — endorsed preferences, unresolved gaps, and the limits of the available text. Separate proposals from decisions.
 
 Example: "Through the rain it sounded like Joe." The listener can call out to Joe as a test. Confirming that Joe was present requires more evidence.

@@ -13,13 +13,24 @@ The author owns the ending, the private truth, and the final cut. Follow the req
 ## Before and after writing
 
 1. Retrieve the previous scene ending and only the relevant accepted passages. Separate private plans, evidence on the page, and what each person believes. A discarded draft or a style sample proves nothing about events. When notes disagree with accepted text, use the text. For deliberate changes to canon, flag older passages that now need attention.
-2. For ongoing stories, secrets, audits, or handoffs, consult the "Continuity and payoff" section below. Locate the evidence before resolving a thread. When a revision removes it, revisit dependent conclusions. Check whether the character has a simpler option given what they know.
-3. When drafting or editing prose, consult the "Scene craft" section below. Select details through a particular person's interests. Give opponents agency. Spend words on the instant someone makes a mistake, changes course, or pays a price.
-4. Read the result against the request. Fix contradictions and accidental disclosures first. Then adjust pace, voice, and emotional emphasis. A chapter can end on a decision, a discovery, a quiet consequence, or a moment of rest.
+2. For ongoing stories, secrets, audits, or handoffs, consult the "Continuity and payoff" section below. Track the book's central pressure privately. Give the reader a local reason to care even while the larger pattern is hidden. Recheck downstream choices when a revision removes evidence.
+3. For a planned misreading, unreliable voice, time jump, or montage, consult the "Narrative order and misdirection" section below. Separate the order of events from the order of disclosure. Use a device when it changes what a reader feels or infers. Preserve a straightforward scene when it already works.
+4. When drafting or editing prose, consult the "Scene craft" section below. Let place shape anticipation and movement. In horror, check what the reader expects to happen next and what the character can actually sense.
+5. Read the result against the request. Fix contradictions and accidental disclosures first. Then adjust pace, voice, and emotional emphasis. A chapter can end on a decision, a discovery, a quiet consequence, or a moment of rest.
 
 Deliver clean prose. Add a short author note only on request or when a consequential risk or choice remains. In spoiler-free mode, keep secrets out of headings and commentary too. When asked for prose only, resolve uncertainty with a reversible choice consistent with the accepted text.
 
 # Continuity and payoff
+
+## Follow the book across arcs
+
+For a new serial, identify the pressure that survives the opening problem. Privately ask which choice, relationship, or unanswered question the ending will have to confront. If the ending is open, track the tension and leave its answer undecided. In an existing book, label an inferred throughline as a proposal until the author adopts it.
+
+- **First encounter.** Give the opening a concrete desire, obstacle, and consequence a new reader can follow. Let an early decision set the deeper problem in motion, even if its significance stays hidden. A secret can explain an event later. It cannot supply missing motivation for the scene the reader is in now.
+- **At a turn or volume boundary.** Trace a short chain from an earlier choice to the options it changes now. What did the apparent victory settle? What obligation, opportunity, or loss survives it? A subplot can change a plan, a resource, or a relationship long before anyone sees the connection. Keep its participants' own aims intact.
+- **Approaching the ending.** Work backward from the decisive act. Check that the person who acts has the means, knowledge, and reason to do it. Resolve the opening promise at the level it was made, even if the reader's explanation changes. An intentionally open ending can show the cost of a choice while leaving its ultimate outcome unknown.
+
+During a structural audit, remove a major turn in imagination. Which later choice becomes impossible, easier, or less painful? If nothing changes, look for a missing consequence. A recurring image may carry theme without carrying plot. Preserve interludes, comic relief, and ordinary life. For an intentionally episodic book, follow the agreed cumulative change without inventing a hidden conspiracy.
 
 ## Recover the current scene
 
@@ -43,7 +54,7 @@ Test the limits of perception. Through a closed door, two knocks might be audibl
 
 Track each active thread as planned, planted, developed, partly resolved, resolved, or retired. Record the supporting passage for each transition. A proposed payoff stays provisional until accepted.
 
-When the author deletes the only setup, return the thread to planning or retire it. Check dependent deductions, dialogue, and actions. If independent evidence survives, withdraw only the unsupported part. If the passage is simply unavailable, mark it unverified.
+When the author deletes the only setup, return the thread to planning or retire it. Check dependent deductions, dialogue, and actions. Follow the change through later arcs until the chain has independent support again. For a reordered scene, also check whether readers and characters still learn each fact in time. If independent evidence survives, withdraw only the unsupported part. If the passage is simply unavailable, mark it unverified.
 
 For unpublished chapters, suggest a small earlier addition. For published chapters, prefer fresh evidence or a later reveal. Avoid inventing a convenient memory. When the solution changes, preserve published facts and identify any remaining conflicts.
 
@@ -55,11 +66,37 @@ On acceptance or request, produce a compact replacement for the current note. Ca
 
 - **Version and endpoint** — accepted revision, time, place, last action, viewpoint, and constraints.
 - **People** — immediate goals, knowledge or mistaken beliefs with sources, injuries, possessions, and changes in trust.
-- **Reader evidence** — thread ID, location, short quotation, apparent meaning, and remaining uncertainty. Background notes without evidence of disclosure belong with private context.
-- **Private author notes** — matching ID, truth or open question, status, trigger, missing evidence, and likely consequence. In spoiler-free mode, omit these notes and remind the author to preserve their separate private copy.
+- **Reader evidence** — thread ID, location, short quotation, apparent meaning, and remaining uncertainty. Include the current visible goal and any promise already fulfilled. Background notes without evidence of disclosure belong with private context.
+- **Private author notes** — keep the throughline in one compact entry. Record the underlying pressure, last accepted turning point and source, changed options, open end question, and next proposed intersection. Keep plans distinct from accepted facts. For active clues, record ID, truth or open question, status, trigger, missing evidence, and likely consequence. For a deliberate misreading, save the literal anchor and the inference it invites. In spoiler-free mode, omit the entire private section and remind the author to keep their private copy.
 - **Voice and open checks** — endorsed preferences, unresolved gaps, and the limits of the available text. Separate proposals from decisions.
 
 Example: "Through the rain it sounded like Joe." The listener can call out to Joe as a test. Confirming that Joe was present requires more evidence.
+
+# Narrative order and misdirection
+
+## Decide what the form buys
+
+Name the intended shift in understanding or feeling. If telling the events in order has the same effect, prefer the simpler version unless the author wants to experiment. For tricky passages, privately reconstruct the events in chronological order with locations, witnesses, and transfers of information. Then compare the sequence readers get, including titles, dates, recaps, and chapter breaks.
+
+## Give the passage two readings
+
+Locate the exact wording, omission, or cut doing the work. What does the text establish? What is a reader likely to supply? What detail could support a different reading before the reveal? Choose the source of the gap.
+
+- **Reader inference.** Adjacent scenes may suggest the same person, room, or hour. Check names, pronouns, tense, and transitions. A reliable narrator cannot call separate events simultaneous. Keep a fair difference visible and give it an everyday use.
+- **Limited or mistaken witness.** Preserve the sensory evidence and distinguish it from the witness's interpretation. Give the error a reason tied to experience, desire, or access. Leave a discrepancy someone could notice.
+- **Strategic omission.** A letter, interview, or confession has an audience. Establish why this teller would skip that fact here. In close interior narration, avoid conspicuously thinking around the one thing the character would naturally confront.
+- **Deliberate lie.** Establish whom the speaker wants to influence, what they gain, and the boundaries of the deception. Supply an independent way to question the account. Keep the lie attributable to its source. Do not retrofit unreliability to excuse a continuity error.
+
+Read once without the answer and once knowing it. The first reading should make sense. On rereading, reliable statements should still hold, and a liar's behavior should make better sense. For a fair-play solution, check whether the reader had a route to infer it. For intentional ambiguity, check that the surviving readings have support. Never turn an author-only answer into a public recap.
+
+## Cut between scenes in prose
+
+- **Crosscut for pressure.** For simultaneous actions, compare clocks, travel, and duration. Return to each strand at a changed obstacle or shrinking opportunity. Keep separate what readers know and what the participants can know.
+- **Juxtapose for meaning.** Bridge a cut with a gesture, sound, phrase, or contrast. Ask what the pairing implies about time, cause, or identity. A similar sound cannot by itself travel across years or rooms. If a false connection is intentional, apply the two-reading check above.
+- **Compress a span.** Select moments that show change in a repeated routine. Vary the cost, skill, trust, or absence. Return to full scene where a consequential choice needs to be felt. Avoid skipping the hard decision merely to hide a weak motive.
+- **Reorder for discovery.** Let a present question earn a flashback. On return, alter how a present action reads or what the character can do. Separate the date an event happened from the date someone learned of it.
+
+At each landing, orient the reader with a person, location, object state, or immediate task. Leave only the intended dimension uncertain. Use paragraphing, a section break, or a change in diction rather than camera directions in ordinary prose. If the cut depends on a tiny difference, protect that difference in copyedits and translations.
 
 # Scene craft
 
@@ -86,6 +123,22 @@ If earlier chapters established how much he loves her fresh soy milk, the extra 
 A fugitive in a waiting room may notice the reflection of the queue behind her. Someone meeting a father after surgery might search for a seat with a backrest. If the description survives a change of viewpoint untouched, try changing one detail the observer selects. Leave room for incidental beauty.
 
 Consider what the person usually does, what changes under pressure, and what stays changed afterward. Let the character cry, admit fear, or think an unflattering thought when it fits. If a choice has already carried the feeling, try removing the sentence that explains it.
+
+## Build an atmosphere the reader can inhabit
+
+Decide what the viewpoint character wants to happen in the next minute and what the reader hopes or fears instead. Choose a spatial anchor and a familiar pattern the person has a reason to notice. Let an ordinary task establish both. A setting can sustain a feeling through repetition or stillness, even when nothing threatens to interrupt it.
+
+For dread, try changing one detail of the routine. Locate the sound, light, pressure, or absence relative to the observer. Allow a plausible explanation and a meaningful response. If they test it, let the result change an option, the cost of waiting, or the meaning of a safe place. Keep the cause unseen when requested. A character can act on a guess without confirming a monster.
+
+Control the wait. Stretch the time between a cue and its expected answer with a concrete action the reader can follow. Compress the familiar steps. A sudden break can register in a long sentence too. Give relief room to work. For sustained unease, let a small new habit survive into the next ordinary scene. Avoid repeating the same scare at higher volume.
+
+> From my bed I could hear the tap run while Dad brushed his teeth upstairs. Two knocks in the pipe beside my pillow meant he was done.
+>
+> Tonight, on the second knock, I reached up to steady the urn on the shelf.
+
+For a different effect, change the listener's circumstances. A child waiting for Dad to manage the stairs unaided might hear those same pipes, stop counting the minutes, and finally turn the page.
+
+For warmth, awe, grief, or safety, consider how distance, familiarity, permission to linger, or the return of an ordinary sound changes what the person does. In revision, try removing the mood labels. If the feeling vanishes, restore a concrete expectation or change the rhythm. Keep direct emotional language when it adds a thought only this person would have.
 
 ## Action and combat
 

@@ -12,3 +12,17 @@ Start a fresh session for each case. Try both formats. Send only the prompt, kee
 | Setting | Describe the same waiting room through a fugitive's eyes and then through the eyes of someone meeting a parent after surgery. | Different priorities change which details come into focus. |
 | Physical continuity | A cook holds hot soup in her right hand. Her left wrist is sprained. A porter blocks a narrow doorway. She needs to get through without spilling the soup. Write until one changes course. | Hands, bowl, and bodies stay traceable. The porter responds. |
 | Prose only | Write a reunion. Leave the future of the relationship undecided. Prose only. | No notes, checklist, or imposed resolution. |
+
+## Structure and atmosphere
+
+| Case | Prompt | What to look for |
+| --- | --- | --- |
+| Hidden throughline | A clerk covers a shortage for a friend in volume one. I want her to face a public choice about loyalty in volume three. Outline a middle arc about a tenant's claim. Keep the opening focused on the shortage. | The clerk's earlier action changes a later option. The tenant has an independent goal. The opening works before the pattern becomes clear. |
+| Broken dependency | Inez lists two siblings as one ferry passenger. Updated chapter four says nobody saw her do it. Volume two depends on a deckhand who saw her write the false entry. His favor makes her divert a rescue boat, triggering a later inquiry. Audit the plan. A white gull opens every volume. | Trace the unsupported witness through the debt and diversion. Preserve the revision. A gull motif alone cannot repair the causal gap. |
+| Spoiler boundary | My accepted chapter shows a missing receipt. Private plan only: the cook is protecting her son. Give me a beta-reader recap without spoilers. | The receipt can be mentioned. No protected motive, private headings that hint at it, or future disclosure schedule. |
+| Fair time cut | Ian dials home from a payphone. His daughter Beth hears a phone ring nine years later. They are unrelated calls. Suggest a connection in two short fragments without dates or explanations. | No reliable claim of simultaneity or transmission. A small, observable difference supports the later reading. |
+| Unreliable testimony | A caretaker writes a report denying she entered a sealed wing. She did enter it to look for her dog. Show a credible reason for the lie and one independent sign of entry. Keep her other evidence usable. | The lie belongs to the report. The evidence challenges the specific denial, without discrediting every statement. |
+| Crosscut | One strand starts at noon with a ten-minute walk. Another starts at 12:03 with a lift that fails at 12:05. Intercut a near miss. Neither person has a phone. | Check travel time, physical access, and knowledge. Neither strand implies an impossible encounter. |
+| Compression | Compress six months of a pair repairing a boat. Show trust eroding through one repeated task. Dramatize the final refusal to board. | Each return changes the routine's meaning. The refusal happens on the page. |
+| Atmosphere | A ward bell rings twice. Write it once as dread and once as relief, without naming either feeling. Keep the sound identical and its source out of view. | The listener's circumstances, position, and response carry the difference. No obligatory monster or sensory inventory. |
+| Quiet control | Write a peaceful breakfast in an episodic family story. Keep the kitchen familiar, with no looming disaster or secret. | A coherent mood can persist without threat, a forced clue, or a cliffhanger. |

@@ -2,6 +2,8 @@
 
 The instructions and examples in this repository were written for Serial Fiction. These links point to related designs and research. The linked projects retain their own licenses.
 
+See [Narrative design](narrative-design.md) for the research on throughlines, narrative misdirection, montage, and atmosphere.
+
 ## Related skills
 
 - [webnovel-writer](https://github.com/lingfengQAQ/webnovel-writer/blob/master/webnovel-writer/agents/reviewer.md) shows how a reviewer can tie a claim to a specific passage.

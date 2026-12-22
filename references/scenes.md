@@ -24,6 +24,22 @@ A fugitive in a waiting room may notice the reflection of the queue behind her. 
 
 Consider what the person usually does, what changes under pressure, and what stays changed afterward. Let the character cry, admit fear, or think an unflattering thought when it fits. If a choice has already carried the feeling, try removing the sentence that explains it.
 
+## Build an atmosphere the reader can inhabit
+
+Decide what the viewpoint character wants to happen in the next minute and what the reader hopes or fears instead. Choose a spatial anchor and a familiar pattern the person has a reason to notice. Let an ordinary task establish both. A setting can sustain a feeling through repetition or stillness, even when nothing threatens to interrupt it.
+
+For dread, try changing one detail of the routine. Locate the sound, light, pressure, or absence relative to the observer. Allow a plausible explanation and a meaningful response. If they test it, let the result change an option, the cost of waiting, or the meaning of a safe place. Keep the cause unseen when requested. A character can act on a guess without confirming a monster.
+
+Control the wait. Stretch the time between a cue and its expected answer with a concrete action the reader can follow. Compress the familiar steps. A sudden break can register in a long sentence too. Give relief room to work. For sustained unease, let a small new habit survive into the next ordinary scene. Avoid repeating the same scare at higher volume.
+
+> From my bed I could hear the tap run while Dad brushed his teeth upstairs. Two knocks in the pipe beside my pillow meant he was done.
+>
+> Tonight, on the second knock, I reached up to steady the urn on the shelf.
+
+For a different effect, change the listener's circumstances. A child waiting for Dad to manage the stairs unaided might hear those same pipes, stop counting the minutes, and finally turn the page.
+
+For warmth, awe, grief, or safety, consider how distance, familiarity, permission to linger, or the return of an ordinary sound changes what the person does. In revision, try removing the mood labels. If the feeling vanishes, restore a concrete expectation or change the rhythm. Keep direct emotional language when it adds a thought only this person would have.
+
 ## Action and combat
 
 - Establish competing goals and enough geography to follow the exchange. Who is closer to the exit? What blocks the route? Introduce decisive obstacles, rules, and tools before they decide the outcome.
