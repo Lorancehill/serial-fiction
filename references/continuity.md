@@ -42,10 +42,12 @@ For a reader-only review, use public passages and separate observations, guesses
 
 On acceptance or request, produce a compact replacement for the current note. Carry forward live constraints and unresolved threads. Omit empty sections. At volume boundaries, archive completed threads with chapter references. Keep dormant threads findable by ID, trigger, and source. The author retains the manuscript.
 
-- **Version and endpoint** — accepted revision, time, place, last action, viewpoint, and constraints.
+- **Version and endpoint** — accepted revision, time, place, last action, viewpoint, and constraints. Carry the last installment's concrete payoff and any immediate expectation the next update owes readers.
 - **People** — immediate goals, knowledge or mistaken beliefs with sources, injuries, possessions, and changes in trust.
 - **Reader evidence** — thread ID, location, short quotation, apparent meaning, and remaining uncertainty. Include the current visible goal and any promise already fulfilled. Background notes without evidence of disclosure belong with private context.
 - **Private author notes** — keep the throughline in one compact entry. Record the underlying pressure, last accepted turning point and source, changed options, open end question, and next proposed intersection. Keep plans distinct from accepted facts. For active clues, record ID, truth or open question, status, trigger, missing evidence, and likely consequence. For a deliberate misreading, save the literal anchor and the inference it invites. In spoiler-free mode, omit the entire private section and remind the author to keep their private copy.
 - **Voice and open checks** — endorsed preferences, unresolved gaps, and the limits of the available text. Separate proposals from decisions.
+
+When an accepted name or image carries an intended second meaning, keep its private association with the relevant thread. Preserve the public spelling, aliases, and who uses them. Keep optional echoes separate from unresolved plot promises. A change of name, translation, or ending calls for a fresh check of the association.
 
 Example: "Through the rain it sounded like Joe." The listener can call out to Joe as a test. Confirming that Joe was present requires more evidence.

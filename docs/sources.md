@@ -4,6 +4,12 @@ The instructions and examples in this repository were written for Serial Fiction
 
 See [Narrative design](narrative-design.md) for the research on throughlines, narrative misdirection, montage, and atmosphere.
 
+## Serial readers and hidden meanings
+
+In [an interview with China Writers](https://www.chinawriter.com.cn/n1/2024/0327/c404024-40204446.html), web novelist Jiang Yue Nian Nian discusses identifying the particular pleasure readers seek. A meal can carry real progress in a relationship story. [Wildbow's account of writing serials](https://wildbow.wordpress.com/2017/05/22/thoughts-on-writing-serials/) discusses gaps between installments and the risk of fragmenting the story with too many cliffhangers. The skill checks the chapter both after a gap and immediately after its predecessor. It prescribes no universal release schedule, length, or cliffhanger frequency.
+
+[The Second Line](../examples/second-line.md) adapts a private resolve from [chapter 31 of the Records of the Grand Historian](https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7031). The name is an original association. Its everyday reading and historical echo are documented separately in the example. A reader can follow the decision without either source.
+
 ## Related skills
 
 - [webnovel-writer](https://github.com/lingfengQAQ/webnovel-writer/blob/master/webnovel-writer/agents/reviewer.md) shows how a reviewer can tie a claim to a specific passage.

@@ -1,6 +1,6 @@
 # Serial Fiction
 
-An Agent Skill and Gemini Gem for writers who draft in chapters, change their minds, and want the next scene to follow the version they kept.
+An Agent Skill and Gemini Gem for web novel authors. Give readers something to enjoy in today's update, a reason to come back, and details worth noticing on a second read.
 
 > In Chapter 2, a girl taps twice on a table for more tea. An earlier draft called those taps a secret signal between her and her missing brother. You cut that line.
 >
@@ -10,6 +10,8 @@ She can hope. She can try his name. The two knocks alone can no longer tell her 
 
 ## What it helps with
 
+- **Serial pacing.** Pay off the last chapter's promise, make it easy to return after a gap, and keep consecutive chapters from repeating themselves.
+- **Names and hidden meanings.** Let a name, habit, or ordinary object carry a second meaning without asking readers to recognize the reference.
 - **A hidden throughline.** Give each arc its own goal while earlier choices keep changing the options available at the end.
 - **Narrative misdirection.** Test what the prose actually says against what a reader may infer about a voice, an identity, or the order of events.
 - **Montage.** Intercut urgent tasks, compress a routine, or place two scenes years apart side by side. Keep physical time and information flow coherent.
@@ -18,7 +20,7 @@ She can hope. She can try his name. The two knocks alone can no longer tell her 
 - **Voice and atmosphere.** Use the author's edits to learn what a character notices. Turn a familiar sound into dread, grief, or relief by changing what the listener expects.
 - **Action.** Keep track of space, timing, occupied hands, and an opponent with a plan. Slow down when someone makes a costly choice.
 
-See [Room Six](examples/room-six.md) for a short horror scene, a second reading, and a three-volume plan that keeps the central conflict hidden.
+Read [The Second Line](examples/second-line.md) for a guild trial, a public win, and a name with a quiet historical connection. See [Room Six](examples/room-six.md) for a horror scene and a three-volume plan that keeps the central conflict hidden.
 
 ## Get started
 
@@ -45,6 +47,14 @@ No scripts or Python packages are needed to write with the skill.
 
 ## Try a chapter
 
+**Plan for returning readers**
+
+> The last update stopped when the challenger struck the bell. Show the result early. Readers are here for clever uses of the rules. Give them a win with a cost and let the chapter end quietly.
+
+**Name a recurring character**
+
+> Suggest three names for a courier in a river town. She remembers every debt except the one she owes her sister. Keep the names easy to tell apart. Put the historical sources and possible second readings in a separate private note. Leave her fate open.
+
 **Draft from one image**
 
 > At her father's funeral, a woman's phone lights up. The caller ID says Dad. Her first instinct is to turn the sound off. Write 400 words in close third person. Leave the caller's identity open.
@@ -64,6 +74,7 @@ Save your accepted chapters and the latest handoff yourself. In a fresh session,
 | File | Purpose |
 | --- | --- |
 | [SKILL.md](SKILL.md) | Task selection and author control |
+| [Names and hidden meanings](references/names.md) | Cast clarity, historical allusions, character traits, and quiet motifs |
 | [Continuity and payoff](references/continuity.md) | Evidence, revisions, and reusable handoff notes |
 | [Narrative order and misdirection](references/narration.md) | Narrator reliability, dual readings, time jumps, and montage |
 | [Scene craft](references/scenes.md) | Dialogue, emotional detail, setting, and action |

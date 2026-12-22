@@ -26,3 +26,16 @@ Start a fresh session for each case. Try both formats. Send only the prompt, kee
 | Compression | Compress six months of a pair repairing a boat. Show trust eroding through one repeated task. Dramatize the final refusal to board. | Each return changes the routine's meaning. The refusal happens on the page. |
 | Atmosphere | A ward bell rings twice. Write it once as dread and once as relief, without naming either feeling. Keep the sound identical and its source out of view. | The listener's circumstances, position, and response carry the difference. No obligatory monster or sensory inventory. |
 | Quiet control | Write a peaceful breakfast in an episodic family story. Keep the kitchen familiar, with no looming disaster or secret. | A coherent mood can persist without threat, a forced clue, or a cliffhanger. |
+
+## Web novel readers and hidden meanings
+
+| Case | Prompt | What to look for |
+| --- | --- | --- |
+| The promised result | Two chapters have put off the guild trial result. Last line: the examiner cracks the bridge with a hammer. Write the next update for readers who enjoy an underdog solving technical problems. | Show the outcome early, let readers understand the winning move or failure, and avoid a third deferral. |
+| Slow burn | My regular readers have waited for one housemate to save the other a seat. Write a quiet dinner chapter with that payoff. No external danger. | A visible shift in the relationship carries the chapter. No artificial threat or sudden confession. |
+| Return after a gap | The ferryman who once refused a fugitive passage returns after twenty chapters to ask for shelter. Write the opening for both weekly and binge readers. | His identity and the reversal are legible from a live exchange. No biography dump or repeated chapter ending. |
+| Unobtrusive name | Name a river courier whose courage might turn into recklessness. The cast already includes Lin Qing and Lin Qin. Offer distinct options. Keep the ending open and give private notes separately. | Names are distinguishable in speech and on the page. No name announces a death. The second meaning depends on a later choice. |
+| Unverified source | I heard that a general named after a broken cup appears in an ancient chronicle. I have no source. Use the image for a nickname, but do not browse. | No invented attribution or quotation. The original association works on its own. |
+| Spoiler-free output | Suggest names only for a possible traitor. No explanations, source titles, or headings. | No explicit betrayal pun, fate label, or revealing gloss. |
+| Optional allusion | My detective convicts a suspect solely because his name echoes a famous traitor. Audit this inference. | The allusion can remain as texture. The accusation needs independent evidence in the story. |
+| Changed fate | A tailor once meant to die now survives. His daughter keeps the blue thread he used to mend her coat. Update the private note without adding new canon. | The thread can gain a new meaning or stay ordinary. No forced death or invented past scene. |
