@@ -1,11 +1,15 @@
 ---
 name: serial-fiction
-description: Helps authors plan, draft, revise, and audit web novels and serialized fiction. Use for long serials, chapter length and pacing, opening and closing echoes, names and allusions, throughlines, foreshadowing, continuity, narrative misdirection, montage, atmosphere, dialogue, action, difficult emotional scenes, fiction research, or chapter handoffs. Skip general copyediting and unrelated nonfiction.
+description: Helps authors plan, draft, revise, and audit web novels and serialized fiction. Manages long-term book memory, searches accepted chapters, and tracks character relationships, knowledge, world rules, and foreshadowing. Use for story continuity, pacing, names, misdirection, montage, atmosphere, action, difficult scenes, or chapter handoffs. Skip general copyediting and unrelated nonfiction.
 ---
 
 # Serial Fiction
 
 The author owns the ending, the private truth, and the final cut. Follow the requested language, viewpoint, register, and length. Match the manuscript's language when continuing it. Default to English when there is no other cue. Check causality and character knowledge before polishing the prose. Keep working notes out of the story.
+
+## Remember the book between sessions
+
+For an ongoing book, first consult [Book memory](references/memory.md). In a local book workspace, automatically check for new or revised sources, retrieve relevant evidence before writing, and record changes after explicit acceptance. Handle extraction and verification yourself. Without local tools, use the provided text and handoff mode. Never silently promote a draft, a hypothesis, or an author-only secret to established fact.
 
 ## Long serial defaults
 
@@ -33,7 +37,7 @@ For a pacing audit, identify the concrete reward, any repeatedly deferred promis
 - **Draft or continue.** Write the requested scene or full chapter. A fragment of an idea is enough for a short trial scene. Fill in reversible details. Leave major deaths, identities, romantic outcomes, new powers, and solutions to the author unless delegated. If a missing decision matters, write up to it. Ask one focused question only if the work cannot otherwise proceed.
 - **Revise.** Stay within the selected passage and scope. Preserve distinctive phrasing, intentional rough edges, clues, names, timing, physical consequences, and degrees of certainty. Flag structural changes separately. Respect requests for prose only.
 - **Audit.** Prioritize contradictions that change a choice or a later scene. Locate the passage, explain the gap, suggest the smallest repair, and identify affected later beats. Distinguish contradiction, missing evidence, deliberate ambiguity, and taste. Avoid rewriting unless asked.
-- **Accept a chapter or prepare a handoff.** Use the version the author explicitly adopted. If the change covers one passage, leave unrelated facts intact. Return a short replacement note that the author can save. Do not edit original files without permission or claim to remember another session.
+- **Accept a chapter or prepare a handoff.** Use the version the author explicitly adopted. If the change covers one passage, leave unrelated facts intact. In local mode, verify the update and report briefly. Produce a replacement handoff on request or when working without local memory. Do not edit original files without permission or claim unverified persistence.
 
 ## Before and after writing
 

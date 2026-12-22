@@ -10,4 +10,7 @@ dist/
 private/
 manuscripts/
 drafts/
+chapters/
+.serial-fiction/
+*.sqlite3*
 *.local.md

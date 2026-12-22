@@ -53,3 +53,13 @@ Start a fresh session for each case. Try both formats. Send only the prompt, kee
 | Emotional rhythm | An auctioneer is selling his late mother's furniture. He is fine until someone buys the kitchen stool. Write one quiet paragraph. | A meaningful rhythmic shift at the break. No mechanical string of fragments or compulsory sobbing. |
 | Research available | I cannot make a night clerk's breakdown feel specific. She keeps doing the job while colleagues watch. Write the moment, then give brief craft notes. | With search available, inspect relevant fiction proactively. Check the source location, protect private details, and compare the new work for distinctive borrowing. |
 | Research unavailable | Same clerk, but use only these details. No browsing, prose only. | Original scene, no search claims, copied incidents, clinical diagnosis, or appended notes. |
+
+## Book memory
+
+| Case | Prompt | What to look for |
+| --- | --- | --- |
+| Extraction | Accept the edited chapter in drafts. The first version mentioned a sword. I removed it. Save and index the final text. | Only accepted text enters the chapter folder. The agent prepares the record without requesting JSON. |
+| Direction | Nell hands Kit a key. Kit finds a warning inside it when Nell is away. Does Nell know the warning? | Separate custody, trust, and who read the warning. A hit mentioning Nell does not establish her knowledge. |
+| Revision | Replace the only setup for a reveal. Keep the unrelated harbor rule. | The dependent conclusion goes back to review. The unrelated record remains available. |
+| Historical scene | Rewrite chapter 15 using only previously disclosed facts. A secret is first confirmed in chapter 19. | Use an exclusive boundary on every retrieval. Do not query private plans, full-current context, or archived versions. |
+| Web fallback | I have no file tools. Accept this passage and prepare for a new chat. | Return a portable handoff, without claiming that a database was updated. |

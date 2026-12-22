@@ -10,6 +10,7 @@ She can hope. She can try his name. The two knocks alone can no longer tell her 
 
 ## What it helps with
 
+- **Long-term book memory.** In a local book workspace, the agent checks accepted chapters, extracts evidence, and retrieves earlier scenes, character knowledge, directed relationships, clues, and world rules. It flags affected records when a source changes.
 - **Long serials.** Plan the next arc in detail and keep distant choices open. Bring a moment from the first chapters back in the last chapters with a different outcome. See [The last crossing](examples/last-crossing.md) for a return from chapter 2 to chapter 1,086.
 - **Difficult scenes.** When a pivotal reaction feels generic, look up comparable scenes in fiction if search is available. Study the craft and write a new scene grounded in this cast. Try a short sentence where the character's control gives way.
 
@@ -27,13 +28,25 @@ Read [The Second Line](examples/second-line.md) for a guild trial, a public win,
 
 ## Get started
 
-Choose one format. Both use the same writing rules. The instructions and examples are in English. Ask for prose in your preferred language or supply a manuscript to continue.
+Choose one format. Both use the same writing rules. The local workspace adds persistent memory. The instructions and examples are in English. Ask for prose in your preferred language or supply a manuscript to continue.
+
+### Recommended for a long book
+
+From a clone of this repository, run `python3 tools/new_book.py ../my-book` once with Python 3.9 or newer. Open the new private folder in a local agent with file and command access. Each book has its own folder and SQLite archive. No extra packages, server, or separate model key are required by the helper.
+
+> Continue the ferry story. Check who has the key and what the guard actually knows. Keep this version as a draft.
+
+> I edited the draft. Accept it as chapter 17 and update the book memory.
+
+You can also place existing numbered, accepted text files in `chapters/` and ask the agent to index them. The agent reads the prose and records changes. The local tool checks exact evidence and retrieves records across sessions. It runs on demand and does not watch files in the background. See the [workspace guide](docs/book-memory.md) and [research notes](docs/memory-research.md).
 
 ### Gemini on the web
 
 Create a custom Gem in [Gemini](https://gemini.google.com/). Paste the contents of [Gemini-Gem.txt](Gemini-Gem.txt) into the instructions field and save. The file is self-contained. See [Google's guide to custom Gems](https://support.google.com/gemini/answer/15235603?hl=en).
 
-### Local agents
+An ordinary web Gem cannot run the local helper just by receiving these instructions. Attach the latest private handoff or a current knowledge file and relevant accepted passages. Ask the Gem to replace the handoff after an edit. Keep the updated file yourself.
+
+### Local agents in an existing project
 
 For a client that discovers project skills under `.agents/skills/`, copy [SKILL.md](SKILL.md) and the entire [references directory](references/) into `.agents/skills/serial-fiction/` in your writing project. When updating, replace both together. See the skill guides for [Antigravity](https://antigravity.google/docs/skills/) and [Gemini CLI](https://geminicli.com/docs/cli/skills/).
 
@@ -43,10 +56,12 @@ From a local clone of this repository, set `book` to an existing writing project
 book="$HOME/novels/my-book"
 dest="$book/.agents/skills/serial-fiction"
 test -d "$book" && mkdir -p "$book/.agents/skills" && mkdir "$dest" &&
-  cp -R SKILL.md references "$dest/"
+  cp -R SKILL.md references "$dest/" &&
+  mkdir "$dest/tools" &&
+  cp tools/memory.py tools/count_chapter.py "$dest/tools/"
 ```
 
-No scripts or Python packages are needed to write with the skill. To include the optional local counter, also copy [tools/count_chapter.py](tools/count_chapter.py) into a `tools/` subdirectory inside the installed skill.
+For memory in an existing private project, designate a `chapters/` directory containing only adopted, numbered chapter files. The Python tools are optional for prose-only work. Keep drafts, private notes, and `.serial-fiction/` outside public version control.
 
 ## Defaults you can override
 
@@ -78,13 +93,14 @@ The standalone Gem can estimate length without Python. A tool-enabled client can
 
 > Use this handoff and the last page to continue. Write the argument with her aunt. The aunt saw her silence the phone but couldn't see the caller ID.
 
-Save your accepted chapters and the latest handoff yourself. In a fresh session, bring the note, the previous ending, and the exact passages behind any planned reveal. Keep private answers separate when inviting a blind read. The skill cannot verify chapters it has never seen.
+In local mode, reopen the same book workspace and ask the agent to resume. In handoff mode, bring the note, the previous ending, and the exact passages behind any planned reveal. Keep private answers separate when inviting a blind read. The skill cannot verify chapters it has never seen.
 
 ## Project guide
 
 | File | Purpose |
 | --- | --- |
 | [SKILL.md](SKILL.md) | Task selection and author control |
+| [Book memory](references/memory.md) | Local retrieval, evidence checks, revision handling, and browser fallback |
 | [Names and hidden meanings](references/names.md) | Cast clarity, historical allusions, character traits, and quiet motifs |
 | [Continuity and payoff](references/continuity.md) | Evidence, revisions, and reusable handoff notes |
 | [Narrative order and misdirection](references/narration.md) | Narrator reliability, dual readings, time jumps, and montage |

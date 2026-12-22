@@ -16,8 +16,10 @@ def require(condition, message):
 def check():
     subprocess.run([sys.executable, str(ROOT / "tools/build_gem.py"), "--check"], check=True)
     subprocess.run([sys.executable, str(ROOT / "tests/test_count.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tests/test_memory.py")], check=True)
     for name in ("SKILL.md", "references/continuity.md", "references/scenes.md", "references/narration.md",
-                 "references/names.md", "Gemini-Gem.txt", "README.md", "LICENSE", "tests/cases.md"):
+                 "references/names.md", "references/memory.md", "Gemini-Gem.txt", "README.md",
+                 "LICENSE", "tests/cases.md", "tools/memory.py", "tools/new_book.py"):
         require((ROOT / name).is_file(), f"Missing file: {name}")
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     header = re.match(r"^---\n(.*?)\n---\n", skill, flags=re.S)

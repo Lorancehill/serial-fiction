@@ -1,0 +1,390 @@
+"""Local chapter archive and evidence-backed memory for one serial. Python 3.9+."""
+
+import argparse
+import hashlib
+import json
+import re
+import sqlite3
+import sys
+from pathlib import Path
+
+KINDS = ("person", "relation", "knowledge", "world", "thread", "item", "timeline", "opening")
+STATES = ("planted", "developed", "partial", "resolved", "retired")
+CLOSED = {"resolved", "retired"}
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS versions(
+    n INTEGER, rev TEXT, body TEXT NOT NULL, PRIMARY KEY(n,rev));
+CREATE TABLE IF NOT EXISTS notes(
+    seq INTEGER PRIMARY KEY, n INTEGER, rev TEXT, payload TEXT, deps TEXT);
+CREATE INDEX IF NOT EXISTS notes_by_chapter ON notes(n,seq);
+"""
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def packed(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def nonempty(value, size):
+    return isinstance(value, str) and value.strip() and len(value) <= size
+
+
+def read_sources(root, before=None):
+    chapters = root / "chapters"
+    require(chapters.is_dir() and not chapters.is_symlink(), "Expected a local chapters/ folder")
+    sources = {}
+    for path in chapters.iterdir():
+        if path.suffix.lower() not in (".md", ".txt"):
+            continue
+        m = re.fullmatch(r"([0-9]+)(?:[-_ ].*)?", path.stem)
+        require(m and 0 < int(m[1]) < 10**9, "Use a positive chapter number: " + path.name)
+        n = int(m[1])
+        if before is not None and n >= before:
+            continue
+        require(path.is_file() and not path.is_symlink(), "Expected a local file: " + path.name)
+        require(n not in sources, f"Duplicate chapter number {n}")
+        body = path.read_text(encoding="utf-8-sig")
+        require(body.strip(), f"Empty chapter {n}")
+        rev = hashlib.sha256(body.encode("utf-8")).hexdigest()[:24]
+        sources[n] = (rev, body)
+    return dict(sorted(sources.items()))
+
+
+def validate(data, rev, body):
+    fields = {"rev", "summary", "events", "depends", "previous"}
+    require(isinstance(data, dict) and not data.keys() - fields, "Invalid record fields")
+    require(data.get("rev") == rev, "Source changed. Read this chapter again.")
+    require(nonempty(data.get("summary"), 800), "Provide a short summary")
+    events = data.get("events")
+    require(isinstance(events, list), "events must be a list")
+    seen = set()
+    for i, event in enumerate(events):
+        label = f"Event {i + 1}: "
+        allowed = {"kind", "id", "text", "quote", "keys", "status", "due", "subject", "target"}
+        require(isinstance(event, dict) and not event.keys() - allowed, label + "invalid fields")
+        kind, key = event.get("kind"), event.get("id")
+        require(kind in KINDS and nonempty(key, 100), label + "invalid kind or id")
+        require((kind, key) not in seen, label + "use one final state per kind and id")
+        seen.add((kind, key))
+        require(nonempty(event.get("text"), 500), label + "missing state text")
+        quote = event.get("quote")
+        require(nonempty(quote, 300) and quote in body, label + "quote absent from accepted text")
+        require(body.count(quote) == 1, label + "quote ambiguous, supply more context")
+        keys = event.get("keys", [])
+        require(isinstance(keys, list) and all(nonempty(k, 100) for k in keys), label + "invalid keys")
+        if kind in ("knowledge", "relation"):
+            require(nonempty(event.get("subject"), 100), label + "missing subject")
+        else:
+            require("subject" not in event, label + "unexpected subject")
+        if kind == "relation":
+            require(nonempty(event.get("target"), 100), label + "missing relation target")
+        else:
+            require("target" not in event, label + "unexpected target")
+        if kind == "thread":
+            require(event.get("status") in STATES, label + "invalid thread status")
+            if "due" in event:
+                require(type(event["due"]) is int and event["due"] > 0, label + "invalid due")
+        else:
+            require("status" not in event and "due" not in event, label + "thread-only field")
+    deps = data.get("depends", [])
+    require(isinstance(deps, list) and all(type(x) is int for x in deps), "Invalid dependencies")
+    return {"summary": data["summary"], "events": events, "depends": sorted(set(deps))}
+
+
+def names_for(event):
+    return [event["id"], *event.get("keys", []),
+            *(event[f] for f in ("subject", "target") if event.get(f))]
+
+
+def bind(payload, heads, valid):
+    """Pin explicit sources and the previous mention of each changed state."""
+    parents = set(payload["depends"])
+    for event in payload["events"]:
+        n = heads.get((event["kind"], event["id"]))
+        if n is not None:
+            parents.add(n)
+    return {str(n): valid.get(n) for n in sorted(parents)}
+
+
+class Book:
+    def __init__(self, db, sources, before=None):
+        self.db, self.sources = db, sources
+        self.pending, self.valid, self.heads = {}, {}, {}
+        self.notes, self.current, self.events = {}, {}, []
+        self.keys = {}
+        sql = """SELECT n,seq,rev,payload,deps FROM notes
+                 WHERE seq IN (SELECT max(seq) FROM notes GROUP BY n)"""
+        for n, seq, rev, data, deps in db.execute(sql):
+            if before is None or n < before:
+                self.notes[n] = (seq, rev, json.loads(data), json.loads(deps))
+        archived = {r[0] for r in db.execute("SELECT DISTINCT n FROM versions")}
+        self.missing = sorted(n for n in archived if n not in sources and (before is None or n < before))
+        for n, (rev, body) in sources.items():
+            if n not in self.notes:
+                self.pending[n] = "unrecorded"
+                continue
+            seq, old_rev, payload, deps = self.notes[n]
+            expected = bind(payload, self.heads, self.valid)
+            if rev != old_rev:
+                self.pending[n] = "revised"
+            elif expected != deps or None in expected.values():
+                self.pending[n] = "dependency changed"
+            else:
+                self.valid[n] = seq
+            for event in payload["events"]:
+                key = (event["kind"], event["id"])
+                self.heads[key] = n
+                if n in self.pending:
+                    self.current.pop(key, None)
+                    continue
+                position = body.index(event["quote"])
+                item = dict(event, chapter=n, line=body.count("\n", 0, position) + 1)
+                self.events.append(item)
+                self.current[key] = item
+                self.keys.setdefault(key, set()).update(names_for(event))
+
+    def coverage(self):
+        numbers = list(self.sources)
+        return {"accepted": len(numbers), "last": numbers[-1] if numbers else None,
+                "recorded": len(self.valid), "pending": len(self.pending),
+                "needs_review": list(self.pending.items())[:12],
+                "removed": self.missing[:12], "removed_count": len(self.missing)}
+
+    def record(self, n, data):
+        require(n in self.sources, "Missing accepted chapter")
+        rev, body = self.sources[n]
+        payload = validate(data, rev, body)
+        prev = self.notes.get(n)
+        if n in self.valid and payload == prev[2]:
+            return {"chapter": n, "seq": prev[0], "unchanged": True}
+        require(data.get("previous", 0) == (prev[0] if prev else 0),
+                "Previous record changed. Read again and include previous.")
+        require(all(0 < p < n for p in payload["depends"]), "Only earlier dependencies allowed")
+        # The predecessor map must be evaluated before this chapter, never after it.
+        prior = Book(self.db, {k: v for k, v in self.sources.items() if k < n}, before=n)
+        deps = bind(payload, prior.heads, prior.valid)
+        require(None not in deps.values(), "Record or review the earlier dependencies first")
+        cur = self.db.execute("INSERT INTO notes(n,rev,payload,deps) VALUES(?,?,?,?)",
+                              (n, rev, packed(payload), packed(deps)))
+        return {"chapter": n, "seq": cur.lastrowid, "events": len(payload["events"])}
+
+    def read(self, n):
+        require(n in self.sources, "No such accepted chapter in scope")
+        rev, body = self.sources[n]
+        result = {"chapter": n, "rev": rev, "body": body}
+        if n in self.notes:
+            seq, _, payload, _ = self.notes[n]
+            result["previous"] = seq
+            if n in self.valid:
+                result["record"] = payload
+        if n in self.pending:
+            result["review"] = self.pending[n]
+        return result
+
+    def matching(self, terms):
+        # Expand only one hop. Do not recursively load a whole cast.
+        hit = set()
+        for key, names in self.keys.items():
+            if any(t in name.casefold() for name in names for t in terms):
+                hit.update(name.casefold() for name in names)
+        return terms | hit
+
+    def facts(self, terms, kind=None, history=False, key=None):
+        aliases = self.matching(terms)
+        rows = self.events if history else self.current.values()
+        ranked = []
+        for row in rows:
+            if kind and row["kind"] != kind or key and row["id"] != key:
+                continue
+            names = names_for(row)
+            haystack = "\n".join([*names, row["text"], row["quote"]]).casefold()
+            direct = sum(t in haystack for t in terms)
+            related = any(t in haystack for t in aliases)
+            if terms and not direct and not related:
+                continue
+            ranked.append((direct, row["chapter"], row))
+        ranked.sort(key=lambda x: x[:2], reverse=True)
+        return [r[2] for r in ranked]
+
+    def find(self, terms):
+        results = []
+        for n, (_, body) in self.sources.items():
+            # Literal case-insensitive substring search also works without CJK word boundaries.
+            lowered = body.lower()
+            hits = [t for t in terms if t.lower() in lowered]
+            if not hits:
+                continue
+            pos = min(lowered.index(t.lower()) for t in hits)
+            results.append({"chapter": n, "line": body.count("\n", 0, pos) + 1,
+                            "excerpt": body[max(0, pos - 70):pos + 140], "score": len(hits)})
+        return sorted(results, key=lambda x: (x["score"], x["chapter"]), reverse=True)
+
+    def context(self, terms, limit):
+        result = self.coverage()
+        recent = list(self.sources)[-3:]
+        result["recent"] = [{"chapter": n, "summary": self.notes[n][2]["summary"]}
+                            for n in recent if n in self.valid]
+        if recent:
+            result["ending"] = self.sources[recent[-1]][1][-550:]
+        auto = set()
+        for item in self.current.values():
+            if item["chapter"] in recent and item["kind"] in ("person", "relation", "thread", "item"):
+                auto.update(s.casefold() for s in names_for(item))
+        focus = terms or auto
+        facts = self.facts(focus)
+        result["relevant"] = facts[:limit]
+        result["more_facts"] = max(0, len(facts) - limit)
+        threads = [x for x in self.current.values()
+                   if x["kind"] == "thread" and x["status"] not in CLOSED]
+        threads.sort(key=lambda x: (x.get("due", 10**10), x["chapter"]))
+        result["open_count"] = len(threads)
+        result["watch"] = threads[:min(5, limit)]
+        result["rules"] = self.facts(set(), "world")[:3]
+        result["opening"] = self.facts(set(), "opening")[:2]
+        result["passages"] = self.find(focus)[:min(4, limit)] if focus else []
+        return result
+
+
+def page(items, args):
+    return {"total": len(items), "offset": args.offset,
+            "results": items[args.offset:args.offset + args.limit]}
+
+
+def private_search(root, terms, args):
+    folder = root / "private"
+    require(not folder.is_symlink(), "Private directory must be local")
+    hits = []
+    for path in sorted(folder.glob("*.md")):
+        require(path.is_file() and not path.is_symlink(), "Expected local notes")
+        for line, text in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+            if text.strip() and (not terms or any(t in text.casefold() for t in terms)):
+                hits.append({"file": path.name, "line": line, "note": text[:500]})
+    return {"private_only": True, **page(hits, args)}
+
+
+def execute(root, args):
+    require(1 <= args.limit <= 50 and args.offset >= 0, "Use limit 1..50 and offset >= 0")
+    require(args.before is None or args.before > 0, "Expected a positive chapter cutoff")
+    cmd = args.command
+    terms = {t.casefold() for t in getattr(args, "terms", []) if t.strip()}
+    if cmd == "plans":
+        require(args.before is None, "Private notes have no historical cutoff")
+        return private_search(root, terms, args)
+    require(cmd not in ("record", "batch") or args.before is None, "Cannot write in historical view")
+    if cmd in ("record", "batch"):
+        data = json.loads(Path(args.file).read_text(encoding="utf-8-sig")
+                          if args.file else sys.stdin.buffer.read().decode("utf-8-sig"))
+    state = root / ".serial-fiction"
+    require((root / "chapters").is_dir(), "Run inside a book with a chapters/ directory")
+    require(not state.is_symlink(), "Memory directory must be local")
+    state.mkdir(mode=0o700, exist_ok=True)
+    dbpath = state / "memory.sqlite3"
+    require(not dbpath.is_symlink(), "Database must be local")
+    db = sqlite3.connect(dbpath, timeout=15)
+    try:
+        db.executescript(SCHEMA)
+        db.execute("BEGIN IMMEDIATE")
+        sources = read_sources(root, args.before)
+        known = set(db.execute("SELECT n,rev FROM versions"))
+        db.executemany("INSERT INTO versions VALUES(?,?,?)",
+                       ((n, rev, body) for n, (rev, body) in sources.items() if (n, rev) not in known))
+        book = Book(db, sources, before=args.before)
+        if cmd == "status":
+            result = book.coverage()
+            result["queue"] = page(list(book.pending.items()), args)
+        elif cmd == "pending":
+            result = book.coverage()
+            result["chapters"] = [book.read(n) for n in list(book.pending)[args.offset:][:min(args.limit, 8)]]
+        elif cmd == "read":
+            result = book.read(args.chapter)
+            if args.raw:
+                result = {k: result[k] for k in ("chapter", "rev", "body")}
+        elif cmd == "record":
+            result = book.record(args.chapter, data)
+            result["coverage"] = Book(db, sources).coverage()
+        elif cmd == "batch":
+            require(isinstance(data, list) and 1 <= len(data) <= 8, "Expected 1 to 8 records")
+            written = []
+            last = 0
+            for entry in data:
+                require(isinstance(entry, dict), "Each record must be an object")
+                n = entry.pop("chapter", None)
+                require(type(n) is int and n > last, "Use ascending chapter numbers")
+                written.append(book.record(n, entry))
+                last = n
+                book = Book(db, sources)
+            result = {"written": written, "coverage": book.coverage()}
+        elif cmd == "find":
+            require(terms, "Supply a literal search term")
+            result = page(book.find(terms), args)
+        elif cmd == "facts":
+            rows = book.facts(terms, args.kind, args.history, args.id)
+            for field in ("subject", "target"):
+                value = getattr(args, field)
+                if value:
+                    rows = [row for row in rows if row.get(field) == value]
+            if args.open:
+                rows = [r for r in rows if r["kind"] == "thread" and r["status"] not in CLOSED]
+            result = {**book.coverage(), **page(rows, args)}
+        elif cmd == "context":
+            result = book.context(terms, args.limit)
+        elif cmd == "archive":
+            require(args.before is None, "Archive is outside the historical view")
+            rows = db.execute("SELECT rev FROM versions WHERE n=? ORDER BY rowid DESC", (args.chapter,))
+            result = {"archive_only": True, "revisions": [row[0] for row in rows]}
+            if args.rev:
+                require(args.rev in result["revisions"], "No such revision")
+                result["body"] = db.execute("SELECT body FROM versions WHERE n=? AND rev=?",
+                                            (args.chapter, args.rev)).fetchone()[0]
+                result["records"] = [dict(seq=s, data=json.loads(p)) for s, p in db.execute(
+                    "SELECT seq,payload FROM notes WHERE n=? AND rev=? ORDER BY seq", (args.chapter, args.rev))]
+        db.commit()
+        return result
+    finally:
+        db.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--book", type=Path, default=Path.cwd(), help="Private book root")
+    parser.add_argument("--before", type=int, help="Exclude this chapter and later chapters")
+    parser.add_argument("--limit", type=int, default=8)
+    parser.add_argument("--offset", type=int, default=0)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("status", help="Check accepted sources and extraction queue")
+    commands.add_parser("pending", help="Read a batch of chapters awaiting extraction")
+    commands.add_parser("batch", help="Record up to eight chapters atomically").add_argument(
+        "--file", help="JSON array file, default stdin")
+    for name in ("context", "facts", "find", "plans"):
+        sub = commands.add_parser(name)
+        sub.add_argument("terms", nargs="*", help="Separate names, objects and short phrases")
+        if name == "facts":
+            sub.add_argument("--kind", choices=KINDS)
+            sub.add_argument("--id")
+            sub.add_argument("--subject", help="Exact knowledge holder or relationship source")
+            sub.add_argument("--target", help="Exact relationship target")
+            sub.add_argument("--history", action="store_true")
+            sub.add_argument("--open", action="store_true")
+    for name in ("read", "archive", "record"):
+        sub = commands.add_parser(name)
+        sub.add_argument("chapter", type=int)
+        if name == "read":
+            sub.add_argument("--raw", action="store_true", help="Show only current manuscript text")
+        elif name == "archive":
+            sub.add_argument("--rev", help="Inspect an old snapshot outside current canon")
+        else:
+            sub.add_argument("--file", help="Agent-generated JSON file, default stdin")
+    args = parser.parse_args()
+    try:
+        result = execute(args.book.resolve(), args)
+        sys.stdout.buffer.write((packed(result) + "\n").encode("utf-8"))
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

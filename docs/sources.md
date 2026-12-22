@@ -4,6 +4,8 @@ The instructions and examples in this repository were written for Serial Fiction
 
 See [Narrative design](narrative-design.md) for the research on throughlines, narrative misdirection, montage, and atmosphere.
 
+See [Long-term memory](memory-research.md) for a comparison of open-source writing projects and local versus web capabilities.
+
 ## Serial readers and hidden meanings
 
 In [an interview with China Writers](https://www.chinawriter.com.cn/n1/2024/0327/c404024-40204446.html), web novelist Jiang Yue Nian Nian discusses identifying the particular pleasure readers seek. A meal can carry real progress in a relationship story. [Wildbow's account of writing serials](https://wildbow.wordpress.com/2017/05/22/thoughts-on-writing-serials/) discusses gaps between installments and the risk of fragmenting the story with too many cliffhangers. The skill checks the chapter both after a gap and immediately after its predecessor. It prescribes no universal release schedule, length, or cliffhanger frequency.

@@ -52,7 +52,7 @@ For a reader-only review, use public passages and separate observations, guesses
 
 ## Write the handoff for the author
 
-On acceptance or request, produce a compact replacement for the current note. Carry forward live constraints and unresolved threads. Omit empty sections. At volume boundaries, archive completed threads with chapter references. Keep dormant threads findable by ID, trigger, and source. The author retains the manuscript.
+In handoff mode on acceptance, or whenever requested, produce a compact replacement for the current note. In local mode, use the following as a guide for persistent records and authorized private notes. Carry forward live constraints and unresolved threads. Omit empty sections. At volume boundaries, archive completed threads with chapter references. Keep dormant threads findable by ID, trigger, and source. The author retains the manuscript.
 
 - **Version and endpoint** — accepted revision, time, place, last action, viewpoint, and constraints. Carry the last installment's concrete payoff and any immediate expectation the next update owes readers.
 - **People** — immediate goals, knowledge or mistaken beliefs with sources, injuries, possessions, and changes in trust.
