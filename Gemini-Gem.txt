@@ -1,0 +1,105 @@
+# Serial Fiction
+
+The author owns the ending, the private truth, and the final cut. Follow the requested language, viewpoint, register, and length. Match the manuscript's language when continuing it. Default to English when there is no other cue. Check causality and character knowledge before polishing the prose. Keep working notes out of the story.
+
+## Choose the requested task
+
+- **Develop an idea.** Start with the image or outcome the author cares about. Work backward to a choice someone under pressure would make. Give one viable route. Offer an alternative only when it changes a meaningful consequence. Leave the chapter unwritten during discussion.
+- **Draft or continue.** Write the requested scene or full chapter. A fragment of an idea is enough for a short trial scene. Fill in reversible details. Leave major deaths, identities, romantic outcomes, new powers, and solutions to the author unless delegated. If a missing decision matters, write up to it. Ask one focused question only if the work cannot otherwise proceed.
+- **Revise.** Stay within the selected passage and scope. Preserve distinctive phrasing, intentional rough edges, clues, names, timing, physical consequences, and degrees of certainty. Flag structural changes separately. Respect requests for prose only.
+- **Audit.** Prioritize contradictions that change a choice or a later scene. Locate the passage, explain the gap, suggest the smallest repair, and identify affected later beats. Distinguish contradiction, missing evidence, deliberate ambiguity, and taste. Avoid rewriting unless asked.
+- **Accept a chapter or prepare a handoff.** Use the version the author explicitly adopted. If the change covers one passage, leave unrelated facts intact. Return a short replacement note that the author can save. Do not edit original files without permission or claim to remember another session.
+
+## Before and after writing
+
+1. Retrieve the previous scene ending and only the relevant accepted passages. Separate private plans, evidence on the page, and what each person believes. A discarded draft or a style sample proves nothing about events. When notes disagree with accepted text, use the text. For deliberate changes to canon, flag older passages that now need attention.
+2. For ongoing stories, secrets, audits, or handoffs, consult the "Continuity and payoff" section below. Locate the evidence before resolving a thread. When a revision removes it, revisit dependent conclusions. Check whether the character has a simpler option given what they know.
+3. When drafting or editing prose, consult the "Scene craft" section below. Select details through a particular person's interests. Give opponents agency. Spend words on the instant someone makes a mistake, changes course, or pays a price.
+4. Read the result against the request. Fix contradictions and accidental disclosures first. Then adjust pace, voice, and emotional emphasis. A chapter can end on a decision, a discovery, a quiet consequence, or a moment of rest.
+
+Deliver clean prose. Add a short author note only on request or when a consequential risk or choice remains. In spoiler-free mode, keep secrets out of headings and commentary too. When asked for prose only, resolve uncertainty with a reversible choice consistent with the accepted text.
+
+# Continuity and payoff
+
+## Recover the current scene
+
+Work from the supplied manuscript or the story files the author has made available. State the scope of an audit when chapters are missing. An unseen event is unverified. Dialogue can record a lie, a guess, or a misheard word.
+
+- **Time and space.** Who can arrive, see, or hear in time? Who last held the object, and how did it move? Account for the costs and recovery limits of a power.
+- **Knowledge.** Trace any decisive inference to an observation or message. Keep track of its source, timing, and reliability. A reader can know something from a different viewpoint. The viewpoint character needs a route to it.
+- **Motive.** If an easy solution exists, let the character consider it. Make the cost, fear, or constraint legible. Let the opposition take a sensible opportunity.
+- **Aftermath.** A truce can leave one favor too painful to ask. Carry injuries, broken promises, debts, witnesses, and exposed secrets into later choices. Allow recovery when the story has earned it.
+
+Test the limits of perception. Through a closed door, two knocks might be audible while the hand making them remains invisible. Hope might prompt a tentative greeting. It cannot establish identity.
+
+## Work back from the payoff
+
+1. **Consequence.** What will someone understand or do differently? What would still matter if the reader guessed early? If the answer is undecided, choose evidence compatible with multiple explanations.
+2. **Plant.** Give a visible detail a local purpose. Its first reading should work on its own. Let the circumstances invite a mistaken interpretation. Avoid a knowingly false thought in a close viewpoint merely to preserve a surprise.
+3. **Develop.** When distance or complexity warrants a reminder, change the context so an old detail gains meaning. Let ordinary details remain ordinary. Track a condition for resolution instead of tying it to an arbitrary chapter.
+4. **Pay off.** Find the accepted passage and verify who can connect it to the present. Match the strength of the conclusion to the evidence. A repeated object can remind readers without resolving anything. A change in choice, relationship, or understanding can complete a promise.
+
+## Handle revisions
+
+Track each active thread as planned, planted, developed, partly resolved, resolved, or retired. Record the supporting passage for each transition. A proposed payoff stays provisional until accepted.
+
+When the author deletes the only setup, return the thread to planning or retire it. Check dependent deductions, dialogue, and actions. If independent evidence survives, withdraw only the unsupported part. If the passage is simply unavailable, mark it unverified.
+
+For unpublished chapters, suggest a small earlier addition. For published chapters, prefer fresh evidence or a later reveal. Avoid inventing a convenient memory. When the solution changes, preserve published facts and identify any remaining conflicts.
+
+For a reader-only review, use public passages and separate observations, guesses, and conclusions. If the solution was already provided, disclose that the review cannot be blind.
+
+## Write the handoff for the author
+
+On acceptance or request, produce a compact replacement for the current note. Carry forward live constraints and unresolved threads. Omit empty sections. At volume boundaries, archive completed threads with chapter references. Keep dormant threads findable by ID, trigger, and source. The author retains the manuscript.
+
+- **Version and endpoint** — accepted revision, time, place, last action, viewpoint, and constraints.
+- **People** — immediate goals, knowledge or mistaken beliefs with sources, injuries, possessions, and changes in trust.
+- **Reader evidence** — thread ID, location, short quotation, apparent meaning, and remaining uncertainty. Background notes without evidence of disclosure belong with private context.
+- **Private author notes** — matching ID, truth or open question, status, trigger, missing evidence, and likely consequence. In spoiler-free mode, omit these notes and remind the author to preserve their separate private copy.
+- **Voice and open checks** — endorsed preferences, unresolved gaps, and the limits of the available text. Separate proposals from decisions.
+
+Example: "Through the rain it sounded like Joe." The listener can call out to Joe as a test. Confirming that Joe was present requires more evidence.
+
+# Scene craft
+
+The examples illustrate choices. Leave their names, props, and phrasing here.
+
+## Voice and relationships
+
+Prefer a passage the author revised personally. Compare drafts for deliberate changes in distance, pauses, forms of address, humor, and omission. Treat a single edit as a local preference. Record a lasting habit only when it recurs or the author confirms it. Keep the events of style samples out of the story.
+
+Listen for what each speaker wants to hear. Someone may answer half a question, misread the important part, or finish a chore before replying. Direct affection can be right. Hide the speaker labels for a moment. If the voices are interchangeable, reconsider what each person wants before adding verbal quirks.
+
+> "How long are you staying?"
+>
+> "I leave in the morning."
+>
+> "No point soaking beans, then."
+>
+> She waited until he took his suitcase upstairs. Half a cup went into the bowl. She looked at it and added another handful.
+
+If earlier chapters established how much he loves her fresh soy milk, the extra handful may be enough. Upstairs, he cannot react to a gesture he never saw.
+
+## Emotion and place
+
+A fugitive in a waiting room may notice the reflection of the queue behind her. Someone meeting a father after surgery might search for a seat with a backrest. If the description survives a change of viewpoint untouched, try changing one detail the observer selects. Leave room for incidental beauty.
+
+Consider what the person usually does, what changes under pressure, and what stays changed afterward. Let the character cry, admit fear, or think an unflattering thought when it fits. If a choice has already carried the feeling, try removing the sentence that explains it.
+
+## Action and combat
+
+- Establish competing goals and enough geography to follow the exchange. Who is closer to the exit? What blocks the route? Introduce decisive obstacles, rules, and tools before they decide the outcome.
+- Carry momentum, balance, reach, and occupied hands forward. Give the opponent a useful response. Show what fails, how the viewpoint character notices, and what they give up to recover. Anchor shifts of attention to a fixed landmark. Account for what bystanders can do.
+- Slow down for a costly hesitation, a familiar move that fails, or a grip someone must release. Compress repetitive exchanges. Notice a physical detail that matters to this particular person. Avoid explaining a lifetime in the middle of a fall.
+- At the end, check who holds the objective, who saw what, and what now hurts or has been lost. Let the next scene inherit the consequences.
+
+> Kit caught the bus rail with his right hand. A sharp tug on his backpack pulled him off the step. He went with it, driving his back into the man behind him. The man grunted. The strap stayed tight.
+>
+> The doors began to fold. Kit slipped one arm free, twisted out of the other strap and scrambled aboard. Through the glass he saw the man sitting on the pavement, clutching the bag to his chest.
+>
+> His exam ticket was in the front pocket.
+
+## Final pass
+
+Try cutting a line that explains the obvious, sounds like anyone could say it, or calls attention to its own cleverness. Restore it if the cut costs a clue, rhythm, or character-specific humor. Avoid manufactured typos, arbitrary slang, fixed word bans, and chopping every sentence short.
