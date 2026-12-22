@@ -1,5 +1,17 @@
 # Continuity and payoff
 
+## Plan a long run and bring the opening back
+
+For a thousand-chapter serial, outline the book's central question and the major changes in what the characters can do. Give each volume a local promise, a turning choice, and a consequence carried forward. Detail the current arc and the next few installments. Keep distant events provisional. Avoid a thousand fixed summaries or a repetitive cycle of larger enemies.
+
+**Opening chapters.** Choose a scene that works now and might bear a return later. Record a private reference to its accepted chapter and version, a short exact line or gesture, who is present, what someone cannot do yet, and what readers can see. Keep the future variation separate and provisional. If the beginning is still a draft, label the proposed anchor accordingly.
+
+**At a volume boundary.** Carry that reference forward in the private handoff even after the original incident is resolved. Keep the active cast, live promises, last payoff, and current constraints compact. Index older evidence by chapter and thread so it can be retrieved selectively. A middle echo is useful only if it changes meaning. If the opening is revised, check the planned ending against the new text.
+
+**Final chapters.** Reopen the accepted beginning before drafting the return. Preserve a recognizable feature of the situation and change the response, role, cost, or outcome because of what the intervening story earned. Let the changed action carry the comparison. Test both readings. A returning reader can recognize the echo, and a reader who forgot chapter one can still understand today's decision. Settle the main conflict on its own merits. Never resurrect a prop or character against canon just to stage the parallel.
+
+If the old passage is unavailable, use only confirmed features, mark exact wording unverified in private notes, and request the passage only if necessary. Never invent a quotation or pretend the callback was planned from the start.
+
 ## Follow the book across arcs
 
 For a new serial, identify the pressure that survives the opening problem. Privately ask which choice, relationship, or unanswered question the ending will have to confront. If the ending is open, track the tension and leave its answer undecided. In an existing book, label an inferred throughline as a proposal until the author adopts it.
@@ -48,6 +60,6 @@ On acceptance or request, produce a compact replacement for the current note. Ca
 - **Private author notes** — keep the throughline in one compact entry. Record the underlying pressure, last accepted turning point and source, changed options, open end question, and next proposed intersection. Keep plans distinct from accepted facts. For active clues, record ID, truth or open question, status, trigger, missing evidence, and likely consequence. For a deliberate misreading, save the literal anchor and the inference it invites. In spoiler-free mode, omit the entire private section and remind the author to keep their private copy.
 - **Voice and open checks** — endorsed preferences, unresolved gaps, and the limits of the available text. Separate proposals from decisions.
 
-When an accepted name or image carries an intended second meaning, keep its private association with the relevant thread. Preserve the public spelling, aliases, and who uses them. Keep optional echoes separate from unresolved plot promises. A change of name, translation, or ending calls for a fresh check of the association.
+Keep the opening reference and intended closing variation in the private notes across volumes. When an accepted name or image carries an intended second meaning, keep its private association with the relevant thread. Preserve the public spelling, aliases, and who uses them. Keep optional echoes separate from unresolved plot promises. A change of name, translation, or ending calls for a fresh check of the association.
 
 Example: "Through the rain it sounded like Joe." The listener can call out to Joe as a test. Confirming that Joe was present requires more evidence.

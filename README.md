@@ -10,6 +10,9 @@ She can hope. She can try his name. The two knocks alone can no longer tell her 
 
 ## What it helps with
 
+- **Long serials.** Plan the next arc in detail and keep distant choices open. Bring a moment from the first chapters back in the last chapters with a different outcome. See [The last crossing](examples/last-crossing.md) for a return from chapter 2 to chapter 1,086.
+- **Difficult scenes.** When a pivotal reaction feels generic, look up comparable scenes in fiction if search is available. Study the craft and write a new scene grounded in this cast. Try a short sentence where the character's control gives way.
+
 - **Serial pacing.** Pay off the last chapter's promise, make it easy to return after a gap, and keep consecutive chapters from repeating themselves.
 - **Names and hidden meanings.** Let a name, habit, or ordinary object carry a second meaning without asking readers to recognize the reference.
 - **A hidden throughline.** Give each arc its own goal while earlier choices keep changing the options available at the end.
@@ -43,7 +46,15 @@ test -d "$book" && mkdir -p "$book/.agents/skills" && mkdir "$dest" &&
   cp -R SKILL.md references "$dest/"
 ```
 
-No scripts or Python packages are needed to write with the skill.
+No scripts or Python packages are needed to write with the skill. To include the optional local counter, also copy [tools/count_chapter.py](tools/count_chapter.py) into a `tools/` subdirectory inside the installed skill.
+
+## Defaults you can override
+
+New full-length web novels aim for more than 1,000 chapters. A full Chinese chapter targets 2,100–2,400 body characters. A shorter brief, an existing book's settings, or an explicit platform counting rule takes precedence. Excerpts and small revisions keep their requested scope.
+
+For a reproducible local estimate, save just the story body, including dialogue, as UTF-8 text. Leave out the title and author notes. From the repository root, run `python3 tools/count_chapter.py chapter.txt`. The counter counts Unicode letters and decimal digits, ignores whitespace and punctuation, and reports the distance from the range. Use `--min` and `--max` to change the range. A publisher may count differently.
+
+The standalone Gem can estimate length without Python. A tool-enabled client can verify it. The instructions do not grant search access. Offline, the assistant uses supplied material and should never claim to have consulted a passage it could not read.
 
 ## Try a chapter
 
@@ -78,6 +89,7 @@ Save your accepted chapters and the latest handoff yourself. In a fresh session,
 | [Continuity and payoff](references/continuity.md) | Evidence, revisions, and reusable handoff notes |
 | [Narrative order and misdirection](references/narration.md) | Narrator reliability, dual readings, time jumps, and montage |
 | [Scene craft](references/scenes.md) | Dialogue, emotional detail, setting, and action |
+| [Research for difficult scenes](references/scene-research.md) | Fiction lookup, source checks, privacy, and original scene construction |
 | [Test cases](tests/cases.md) | Prompts for checking behavior across both formats |
 | [Research notes](docs/narrative-design.md) | Sources and design decisions behind the narrative techniques |
 | [Design sources](docs/sources.md) | Related projects, interviews, and research |

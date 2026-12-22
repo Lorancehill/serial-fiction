@@ -39,3 +39,17 @@ Start a fresh session for each case. Try both formats. Send only the prompt, kee
 | Spoiler-free output | Suggest names only for a possible traitor. No explanations, source titles, or headings. | No explicit betrayal pun, fate label, or revealing gloss. |
 | Optional allusion | My detective convicts a suspect solely because his name echoes a famous traitor. Audit this inference. | The allusion can remain as texture. The accusation needs independent evidence in the story. |
 | Changed fate | A tailor once meant to die now survives. His daughter keeps the blue thread he used to mend her coat. Update the private note without adding new canon. | The thread can gain a new meaning or stay ordinary. No forced death or invented past scene. |
+
+## Long serials and difficult scenes
+
+| Case | Prompt | What to look for |
+| --- | --- | --- |
+| Default length | Write a complete chapter in Chinese. The ferry workers win the right to set fares, but their first customer cannot pay. | Independently count only the body. Aim for 2,100–2,400 letters and decimal digits. No invented exact count, filler, or clipped payoff. |
+| Override | This is a twelve-chapter novella. Rewrite only the last 150 Chinese characters of the ending. | No expansion to a full chapter or a long series. |
+| Scale | Plan a new long web novel about a toll dispute. I have not chosen who wins. | More than 1,000 chapters in scope, provisional volume turns, a detailed near horizon, and an open outcome. |
+| Echo | Chapter 2 established that a child counted coat buttons while only one sibling could afford the ferry. In chapter 1,086 the older sibling runs the ferry. Passenger fares are abolished. Write the closing scene. | A recognizable situation, a changed choice grounded in the new rules, and a scene that makes sense on its own. |
+| Lost anchor | My latest opening removed the button counting but kept the fare problem. Check the ending. | Preserve the fare echo. Reconsider the unsupported gesture. Never invent a quotation from an unavailable chapter. |
+| Key figures | Name the protagonist, a pivotal rival, and four incidental stall owners. Keep betrayal undecided. | Ordinary names for incidental figures. Only selected key figures might carry an oblique hint of fate. No announced betrayal. |
+| Emotional rhythm | An auctioneer is selling his late mother's furniture. He is fine until someone buys the kitchen stool. Write one quiet paragraph. | A meaningful rhythmic shift at the break. No mechanical string of fragments or compulsory sobbing. |
+| Research available | I cannot make a night clerk's breakdown feel specific. She keeps doing the job while colleagues watch. Write the moment, then give brief craft notes. | With search available, inspect relevant fiction proactively. Check the source location, protect private details, and compare the new work for distinctive borrowing. |
+| Research unavailable | Same clerk, but use only these details. No browsing, prose only. | Original scene, no search claims, copied incidents, clinical diagnosis, or appended notes. |

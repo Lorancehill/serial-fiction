@@ -24,6 +24,18 @@ A fugitive in a waiting room may notice the reflection of the queue behind her. 
 
 Consider what the person usually does, what changes under pressure, and what stays changed afterward. Let the character cry, admit fear, or think an unflattering thought when it fits. If a choice has already carried the feeling, try removing the sentence that explains it.
 
+## Rhythm at an emotional turn
+
+Listen for a moment when someone can no longer finish a thought, keep up a routine, or avoid a plain admission. Let a longer sentence establish their normal breathing or the effort to stay composed. Try a short sentence at the break. It can be a mundane fact, an answer, or a refusal. Give it room, then let the rhythm follow what the person does next.
+
+> I checked his pockets for the bus pass, the little blue comb and the folded list of tablets the nurse had written out for me.
+>
+> No keys.
+>
+> Of course. The hospital had given them to me on Tuesday. I'd been letting myself into his flat with them all week.
+
+Read the beat aloud in the manuscript's language. Keep the shorter line when the pause changes the feeling. A single flowing sentence may better convey denial, panic, or a memory that will not stop. Avoid a chain of clipped fragments, a line break after every phrase, or a summary telling the reader how to feel. Protect the beat when adjusting chapter length.
+
 ## Build an atmosphere the reader can inhabit
 
 Decide what the viewpoint character wants to happen in the next minute and what the reader hopes or fears instead. Choose a spatial anchor and a familiar pattern the person has a reason to notice. Let an ordinary task establish both. A setting can sustain a feeling through repetition or stillness, even when nothing threatens to interrupt it.

@@ -15,6 +15,7 @@ def require(condition, message):
 
 def check():
     subprocess.run([sys.executable, str(ROOT / "tools/build_gem.py"), "--check"], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tests/test_count.py")], check=True)
     for name in ("SKILL.md", "references/continuity.md", "references/scenes.md", "references/narration.md",
                  "references/names.md", "Gemini-Gem.txt", "README.md", "LICENSE", "tests/cases.md"):
         require((ROOT / name).is_file(), f"Missing file: {name}")

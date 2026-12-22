@@ -8,6 +8,8 @@ Try the name in a hurried warning, an intimate exchange, and a return after a lo
 
 ## Let significance arrive late
 
+Reserve hints of destiny for selected characters whose choices shape the central conflict. A rival or a quiet supporting figure may qualify. A protagonist can still have an ordinary name. For the wider cast, favor family, setting, relationships, or a recognizable sound. A brief appearance does not need a secret prophecy.
+
 Choose a question about the person's nature, a temptation, a contradiction, or a possible fate. Borrow one oblique detail from a source, such as a minor place, a witness's occupation, or an overlooked object. Change the setting or reverse the roles. A character can repeat a choice, refuse it, or pay a different price. Leave undecided outcomes open.
 
 Default to a quiet echo that becomes recognizable in hindsight. Avoid pairing a famous name with its signature prop, an obvious pun on the ending, a prophetic chapter title, or a speech explaining the reference. Let an action supply the missing connection. Even a reader who knows the source should have more than one plausible guess about the outcome.
