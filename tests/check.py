@@ -19,7 +19,8 @@ def check():
     subprocess.run([sys.executable, str(ROOT / "tests/test_memory.py")], check=True)
     for name in ("SKILL.md", "references/continuity.md", "references/scenes.md", "references/narration.md",
                  "references/names.md", "references/memory.md", "Gemini-Gem.txt", "README.md",
-                 "LICENSE", "tests/cases.md", "tools/memory.py", "tools/new_book.py"):
+                 "LICENSE", "tests/cases.md", "tools/memory.py", "tools/new_book.py",
+                 "references/style.md", "tools/style.py", "docs/author-style.md"):
         require((ROOT / name).is_file(), f"Missing file: {name}")
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     header = re.match(r"^---\n(.*?)\n---\n", skill, flags=re.S)

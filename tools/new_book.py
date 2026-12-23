@@ -15,7 +15,9 @@ For a reader-only review, restrict retrieval to find and read --raw.
 
 Manage extraction and retrieval yourself. The author should only need to give a
 brief, edit drafts, and say which version is accepted. Put unaccepted work in
-drafts/. Use prepare and accept for adopted drafts. Keep revisions to existing
+drafts/. Follow references/style.md to track your own draft immediately, compare
+the accepted author edit and recall scoped preferences before writing. Use
+prepare and accept for adopted drafts. Keep revisions to existing
 files as separate proposals for the author's merge. Synchronize evidence after
 the complete chosen text appears in chapters/. Keep author-only
 intent in private/. No manuscript, database, private note, or draft goes to a
@@ -38,7 +40,7 @@ def create(book):
     target = root / ".agents/skills/serial-fiction"
     (target / "tools").mkdir(parents=True)
     for name in ("SKILL.md", "LICENSE", "NOTICE", "tools/memory.py", "tools/count_chapter.py",
-                 "tools/manuscript.py", "tools/story_state.py"):
+                 "tools/manuscript.py", "tools/story_state.py", "tools/style.py"):
         shutil.copyfile(ROOT / name, target / name)
     shutil.copytree(ROOT / "references", target / "references")
     return root

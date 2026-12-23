@@ -1,7 +1,6 @@
 """Local chapter archive and evidence-backed memory for one serial. Python 3.9+."""
 
 import argparse
-import hashlib
 import json
 import re
 import sqlite3
@@ -10,6 +9,7 @@ from pathlib import Path
 
 import manuscript
 import story_state
+import style
 from story_state import CLOSED, identity
 
 KINDS = ("person", "relation", "knowledge", "disclosure", "world", "thread", "item", "timeline", "opening")
@@ -52,7 +52,7 @@ def read_sources(root, before=None, paths=None):
         require(n not in sources, f"Duplicate chapter number {n}")
         body = path.read_text(encoding="utf-8-sig")
         require(body.strip(), f"Empty chapter {n}")
-        rev = hashlib.sha256(body.encode("utf-8")).hexdigest()[:24]
+        rev = manuscript.text_revision(body)
         sources[n] = (rev, body)
         if paths is not None:
             paths[n] = path
@@ -332,9 +332,10 @@ def execute(root, args):
     if cmd == "plans":
         require(args.before is None, "Private notes have no historical cutoff")
         return private_search(root, terms, args)
-    require(cmd not in ("record", "batch", "accept", "prepare", "snapshots") or args.before is None,
+    require(cmd not in ("record", "batch", "accept", "prepare", "snapshots", "style-diff",
+                        *style.WRITES) or args.before is None,
             "Cannot write in historical view")
-    if cmd in ("record", "batch"):
+    if cmd in ("record", "batch", "style-learn"):
         data = json.loads(Path(args.file).read_text(encoding="utf-8-sig")
                           if args.file else sys.stdin.buffer.read().decode("utf-8-sig"))
     state = root / ".serial-fiction"
@@ -345,7 +346,7 @@ def execute(root, args):
     require(not dbpath.is_symlink(), "Database must be local")
     db = sqlite3.connect(dbpath, timeout=15)
     try:
-        db.executescript(SCHEMA)
+        db.executescript(SCHEMA + style.SCHEMA)
         db.execute("BEGIN IMMEDIATE")
         cutoff = args.before
         if cmd == "perspective" and args.scene and cutoff:
@@ -359,8 +360,29 @@ def execute(root, args):
         if cmd == "status":
             result = book.coverage()
             result["queue"] = page(list(book.pending.items()), args)
+            result["style_pending"] = page(style.queue(db, sources), args)
+        elif cmd == "style-track":
+            result = style.track(db, root, sources, args.chapter, args.draft)
+        elif cmd == "style-diff":
+            result = style.comparison(db, sources, args.chapter, args.draft_id)
+        elif cmd == "style-learn":
+            result = style.learn(db, sources, args.chapter, data)
+        elif cmd == "style":
+            result = page(style.profile(db, sources, args.scopes, args.review), args)
+        elif cmd == "style-rule":
+            result = style.decide(db, args)
         elif cmd in ("prepare", "accept"):
             result = manuscript.adopt(root, args, paths)
+            if result.get("status") in ("created", "already accepted") and args.draft:
+                destination = paths.get(args.chapter, root / "chapters" / f"{args.chapter:04d}.md")
+                raw = destination.read_bytes()
+                require(manuscript.digest(raw) == result["candidate"], "Chapter changed. Check status.")
+                body = raw.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+                rev = manuscript.text_revision(body)
+                style.pair_accepted(db, args.chapter, rev, args.draft)
+                accepted = {args.chapter: (rev, body)}
+                if args.chapter in style.queue(db, accepted):
+                    result["style_comparison"] = style.comparison(db, accepted, args.chapter)
         elif cmd == "snapshots":
             result = manuscript.snapshots(root, args.chapter, paths)
         elif cmd == "perspective":
@@ -410,6 +432,7 @@ def execute(root, args):
             result = {**book.coverage(), **page(rows, args)}
         elif cmd == "context":
             result = book.context(terms, args.limit)
+            result["style"] = style.profile(db, sources, args.scope)[:min(5, args.limit)]
         elif cmd == "archive":
             require(args.before is None, "Archive is outside the historical view")
             rows = db.execute("SELECT rev FROM versions WHERE n=? ORDER BY rowid DESC", (args.chapter,))
@@ -433,6 +456,7 @@ def main():
     parser.add_argument("--limit", type=int, default=8)
     parser.add_argument("--offset", type=int, default=0)
     commands = parser.add_subparsers(dest="command", required=True)
+    style.arguments(commands)
     commands.add_parser("status", help="Check accepted sources and extraction queue")
     commands.add_parser("review", help="Inspect broken evidence and causal links")
     commands.add_parser("impact", help="Preview loss of named evidence").add_argument("anchor", nargs="+")
@@ -459,6 +483,8 @@ def main():
     for name in ("context", "facts", "find", "plans"):
         sub = commands.add_parser(name)
         sub.add_argument("terms", nargs="*", help="Separate names, objects and short phrases")
+        if name == "context":
+            sub.add_argument("--scope", action="append", default=[])
         if name == "facts":
             sub.add_argument("--kind", choices=KINDS)
             sub.add_argument("--id")

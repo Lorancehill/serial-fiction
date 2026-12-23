@@ -59,7 +59,7 @@ python3 "$M" archive 17
 
 ## Upgrading a book
 
-With the agent idle, keep a backup of the private folder. Copy the new SKILL.md, references and tools/{memory,story_state,manuscript,count_chapter}.py into the existing private skill directory. Keep any local customizations. The database uses the original tables. Older records retain their dependency interpretation. New records distinguish holders and directions and can pin individual source events. Re-extract relevant legacy scenes as needed for dates and reader disclosures. Check status and review after an upgrade. The standalone web Gem uses a handoff.
+With the agent idle, keep a backup of the private folder. Copy the new SKILL.md, references and tools/{memory,story_state,manuscript,style,count_chapter}.py into the existing private skill directory. Keep any local customizations. The tool adds [private style tables](author-style.md) on first use and retains existing story records and dependencies. Start tracking future model drafts when the originals are available. Re-extract relevant legacy scenes as needed for dates and reader disclosures. Check status and review after an upgrade. The standalone web Gem uses a handoff.
 
 ## The pawnshop
 

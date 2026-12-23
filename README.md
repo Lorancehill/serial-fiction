@@ -10,6 +10,7 @@ She can hope. She can try his name. The two knocks alone can no longer tell her 
 
 ## What it helps with
 
+- **Learn from your edits.** Edit a draft in place and tell the agent which version you accepted. It compares the two texts, files recurring preferences by scene or speaker and retrieves them for later chapters. [See the workflow and examples.](docs/author-style.md)
 - **Flashbacks and dramatic irony.** Recover a character's belief at an earlier moment while tracking what readers have seen on the current page. See the [pawnshop example](docs/book-memory.md#the-pawnshop).
 - **Safe revisions.** Preview which deductions and motives rely on a passage. Keep the author's file when two versions compete and retain a separate proposal for merging.
 - **Long-term book memory.** In a local book workspace, the agent checks accepted chapters, extracts evidence, and retrieves earlier scenes, character knowledge, directed relationships, clues, and world rules. It flags affected records when a source changes.
@@ -60,12 +61,12 @@ dest="$book/.agents/skills/serial-fiction"
 test -d "$book" && mkdir -p "$book/.agents/skills" && mkdir "$dest" &&
   cp -R SKILL.md references "$dest/" &&
   mkdir "$dest/tools" &&
-  cp tools/{memory,manuscript,story_state,count_chapter}.py "$dest/tools/"
+  cp tools/{memory,manuscript,story_state,style,count_chapter}.py "$dest/tools/"
 ```
 
 For memory in an existing private project, designate a `chapters/` directory containing only adopted, numbered chapter files. The Python tools are optional for prose-only work. Keep drafts, private notes, and `.serial-fiction/` outside public version control.
 
-To upgrade an existing installation, back up the private book first. Refresh SKILL.md, references and all four Python files together. The tool reads earlier records in place. See [upgrading a book](docs/book-memory.md#upgrading-a-book).
+To upgrade an existing installation, back up the private book first. Refresh SKILL.md, references and all five Python files together. The tool reads earlier records in place. See [upgrading a book](docs/book-memory.md#upgrading-a-book).
 
 ## Defaults you can override
 
@@ -105,6 +106,7 @@ In local mode, reopen the same book workspace and ask the agent to resume. In ha
 | --- | --- |
 | [SKILL.md](SKILL.md) | Task selection and author control |
 | [Book memory](references/memory.md) | Local retrieval, evidence checks, revision handling, and browser fallback |
+| [Author style](references/style.md) | How the agent compares edits, handles exceptions and retrieves preferences |
 | [Names and hidden meanings](references/names.md) | Cast clarity, historical allusions, character traits, and quiet motifs |
 | [Continuity and payoff](references/continuity.md) | Evidence, revisions, and reusable handoff notes |
 | [Narrative order and misdirection](references/narration.md) | Narrator reliability, dual readings, time jumps, and montage |

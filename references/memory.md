@@ -25,6 +25,8 @@ Run commands at the book root. In the bundled workspace, M below stands for the 
 
 ## Synchronize accepted text
 
+For a tracked draft, handle style_comparison or the style_pending queue using the Author style instructions. An adopted file can update story evidence even when there is no usable draft pair. Keep the private originals and comparison results out of the reader view.
+
 Run M status after acceptance. For each relevant pending chapter, oldest first, run M read K, read its complete body, and extract a short summary and only changed states. Reuse stable IDs from earlier facts. Write the JSON yourself to a temporary file inside .serial-fiction/ and run M record K --file .serial-fiction/entry.json, or use stdin. Check the result and run status again. An example for a chapter containing the exact sentence below follows.
 
 ```json

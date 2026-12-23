@@ -347,5 +347,131 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(self.run_cli("status")["pending"], 2)
 
 
+    def track_style(self, n, text, name="draft.md"):
+        (self.root / "drafts" / name).write_text(text, encoding="utf-8")
+        return self.run_cli("style-track", n, "--draft", name)
+
+    def preference(self, pair, vote="support", scope="grief"):
+        note = dict(scope=scope, id="gesture", change=1, vote=vote,
+                    advice="End the beat on an unfinished task.")
+        return dict(draft=pair["draft"], rev=pair["rev"], previous=pair["previous"],
+                    origin="author", observations=[note])
+
+    def learn_style(self, n, vote="support", scope="grief"):
+        self.track_style(n, f"Scene {n}\nHe was devastated.")
+        self.write(n, f"Scene {n}\nHe set out two cups.")
+        pair = self.run_cli("style-diff", n)
+        self.run_cli("style-learn", n, data=self.preference(pair, vote, scope))
+
+    def test_style_in_place_edit_and_retry(self):
+        original = "\u8bb8\u79be\u5f88\u96be\u8fc7\u3002"
+        final = "\u5979\u6536\u8d77\u7b77\u5b50\u3002\n\u4e00\u53cc\u3002"
+        saved = self.track_style(90, original)
+        self.assertEqual(self.run_cli("status")["style_pending"]["total"], 0)
+        (self.root / "drafts/draft.md").write_text(final, encoding="utf-8")
+        args = (90, "--draft", "draft.md")
+        pre = self.run_cli("prepare", *args)
+        commit = ("accept", *args, "--base", pre["base"], "--candidate", pre["candidate"])
+        pair = self.run_cli(*commit)["style_comparison"]
+        self.assertEqual(pair["draft"], saved["draft"])
+        self.assertEqual(pair["changes"][0]["before"], original)
+        self.assertEqual(pair["changes"][0]["after"], final)
+        self.assertEqual(pair["accepted_stats"]["sentences"], 2)
+        self.assertEqual(self.run_cli("status")["style_pending"]["results"], [90])
+        data = self.preference(pair)
+        self.run_cli("style-learn", 90, data=data)
+        self.assertTrue(self.run_cli("style-learn", 90, data=data)["unchanged"])
+        self.assertNotIn("style_comparison", self.run_cli(*commit))
+        self.assertEqual(self.run_cli("style", "grief")["total"], 0)
+        self.assertEqual(self.run_cli("style", "--review")["results"][0]["status"], "candidate")
+        self.assertEqual(self.run_cli("find", original)["total"], 0)
+        self.assertNotIn(original, str(self.run_cli("context")))
+        self.assertEqual(self.run_cli("facts")["total"], 0)
+
+    def test_style_scope_cutoff_counter_and_author(self):
+        self.learn_style(1)
+        self.learn_style(2)
+        self.assertEqual(self.run_cli("--before", 2, "style", "grief")["total"], 0)
+        self.assertEqual(self.run_cli("context", "--scope", "battle")["style"], [])
+        pref = self.run_cli("context", "--scope", "grief")["style"][0]
+        self.assertEqual(pref["support"], [1, 2])
+        self.learn_style(3, "counter")
+        self.assertEqual(self.run_cli("style", "grief")["total"], 0)
+        self.assertEqual(self.run_cli("style", "--review")["results"][0]["status"], "paused")
+        self.learn_style(4)
+        self.assertFalse(self.run_cli("style", "grief")["results"])
+        self.learn_style(5)
+        self.assertEqual(self.run_cli("style", "grief")["results"][0]["support"], [4, 5])
+        rule = ("style-rule", "grief", "gesture")
+        self.run_cli(*rule, "--block")
+        self.assertEqual(self.run_cli("style", "grief")["total"], 0)
+        self.run_cli(*rule, "--prefer", "Allow direct statements.")
+        self.assertEqual(self.run_cli("style", "grief")["results"][0]["advice"],
+                         "Allow direct statements.")
+        self.run_cli(*rule, "--reset")
+        self.assertEqual(self.run_cli("style", "grief")["results"][0]["status"], "active")
+        self.run_cli("--before", 7, *rule, "--block", fail=True)
+
+    def test_style_revision_invalidates_evidence(self):
+        self.learn_style(1, scope="book")
+        self.learn_style(2, scope="book")
+        self.assertEqual(len(self.run_cli("context")["style"]), 1)
+        pair = self.run_cli("style-diff", 2)
+        self.write(2, "Changed again.")
+        self.assertFalse(self.run_cli("context")["style"])
+        self.assertEqual(self.run_cli("status")["style_pending"]["results"], [2])
+        self.run_cli("style-learn", 2, data=self.preference(pair), fail=True)
+        replacement = self.preference(self.run_cli("style-diff", 2), scope="book")
+        self.run_cli("style-learn", 2, data=replacement)
+        self.assertEqual(len(self.run_cli("context")["style"]), 1)
+        (self.folder / "0001.md").unlink()
+        self.assertFalse(self.run_cli("context")["style"])
+
+    def test_style_ambiguous_sources_and_skip(self):
+        self.track_style(3, "A")
+        second = self.track_style(3, "B", "other.md")
+        self.write(3, "C")
+        self.assertEqual(len(self.run_cli("style-diff", 3)["choose"]), 2)
+        pair = self.run_cli("style-diff", 3, "--draft-id", second["draft"])
+        data = self.preference(pair)
+        note = data["observations"][0]
+        for bad in [dict(data, origin="model"), dict(data, origin="skip"),
+                    dict(data, observations=[note, note]), dict(data, observations=[dict(note, change=2)])]:
+            self.run_cli("style-learn", 3, data=bad, fail=True)
+        self.run_cli("style-learn", 3, data=dict(data, origin="skip", observations=[]))
+        self.run_cli("style-learn", 3, data=data, fail=True)
+        self.assertEqual(self.run_cli("style", "--review")["total"], 0)
+        self.assertEqual(self.run_cli("status")["style_pending"]["total"], 0)
+        self.run_cli("style-track", 4, "--draft", "../chapters/0003.md", fail=True)
+        self.run_cli("--before", 3, "style-diff", 3, fail=True)
+
+    def test_style_same_file_and_identical_pairs(self):
+        for n in (5, 6):
+            self.track_style(n, "An explanation.")
+            self.write(n, "A gesture.")
+            self.run_cli("style-learn", n, data=self.preference(self.run_cli("style-diff", n)))
+        self.assertEqual(self.run_cli("style", "grief")["total"], 0)
+        self.track_style(7, "Same.")
+        self.write(7, "Same.")
+        self.assertEqual(self.run_cli("status")["style_pending"]["total"], 0)
+        data = self.preference(self.run_cli("style-diff", 7))
+        self.run_cli("style-learn", 7, data=data, fail=True)
+
+    def test_style_adopted_variant_and_formatting(self):
+        self.track_style(4, "Discarded alternative", "first.md")
+        chosen = self.track_style(4, "A long pause. Then a knock.", "second.md")
+        (self.root / "drafts/second.md").write_text("A long pause.\nThen a knock.")
+        args = (4, "--draft", "second.md")
+        pre = self.run_cli("prepare", *args)
+        pair = self.run_cli("accept", *args, "--base", pre["base"],
+                            "--candidate", pre["candidate"])["style_comparison"]
+        self.assertEqual(pair["draft"], chosen["draft"])
+        self.assertEqual(pair["changes"][0]["operation"], "reflow")
+        self.assertEqual(self.run_cli("style-diff", 4), pair)
+        self.track_style(5, "More   spaces.")
+        self.write(5, "More spaces.")
+        self.assertEqual(self.run_cli("style-diff", 5)["changes"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

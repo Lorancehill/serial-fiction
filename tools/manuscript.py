@@ -11,6 +11,10 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def text_revision(body):
+    return digest(body.encode("utf-8"))[:24]
+
+
 def folder(path):
     if path.is_symlink():
         raise ValueError("Expected a local directory")
