@@ -163,5 +163,189 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(self.run_cli("pending")["chapters"][0]["chapter"], 4)
 
 
+    def test_question_lifecycle_due_and_aliases(self):
+        self.write(1, "The coat hid a button.")
+        event = dict(kind="thread", id="T6", status="planted", quote="a button", due=3,
+                     text="Unidentified", keys=["brass"], question="What is inside?")
+        others = [dict(event, id=f"T{i}") for i in range(1, 6)]
+        self.record(1, [*others, event])
+        self.write(2, "The lining rustled.")
+        change = dict(kind="thread", id="T6", quote="rustled", text="Again", status="planted",
+                      mention_only=True)
+        self.record(2, [change])
+        ctx = self.run_cli("--before", 3, "context", "brass")
+        self.assertEqual((ctx["due_count"], ctx["due_overflow"]), (6, ["T6"]))
+        self.assertEqual(self.run_cli("--limit", 2, "--offset", 4, "facts", "--due")["total"], 6)
+        self.assertEqual(ctx["passages"][0]["via"], "evidence")
+        view = self.run_cli("facts", "--id", "T6")["results"][0]
+        self.assertEqual((view["due"], view["last_advanced"]), (3, 1))
+        self.write(3, "Out fell the button.")
+        rev = self.run_cli("read", 3)["rev"]
+        close = dict(kind="thread", id="T6", status="resolved", quote="Out fell", text="Found")
+        for bad in (dict(close, id="T06", answer="Button"), close):
+            self.run_cli("record", 3, data=dict(rev=rev, events=[bad], summary="Test"), fail=True)
+        self.record(3, [dict(close, answer="The hidden item was a button."),
+                        dict(close, id="T1", status="developed", due=None)])
+        self.assertEqual(self.run_cli("facts", "--due")["total"], 4)
+        self.write(4, "It was a replica.")
+        reopen = dict(close, status="developed", quote="replica")
+        self.run_cli("record", 4, data=dict(rev=self.run_cli("read", 4)["rev"], events=[reopen],
+                                            summary="Test"), fail=True)
+        self.record(4, [dict(reopen, reopen=True, reason="Mistaken identification")])
+        self.assertEqual(self.run_cli("facts", "--open")["total"], 6)
+
+    def test_pawnshop_and_flashback(self):
+        self.write(3, "She heard the news. She believed it.")
+        event = dict(kind="knowledge", id="brother", subject="Xu", scene=1, at=10,
+                     stance="heard", source="examiner", quote="heard", text="Death reported")
+        self.record(3, [event, dict(event, scene=2, at=11, stance="believes", quote="believed",
+                                    text="Believes him dead")])
+        self.write(80, "He drank tea. Bo saw him.")
+        self.record(80, [dict(kind="disclosure", id="brother", scene=1, quote="drank tea", text="Alive"),
+                         dict(event, subject="Bo", source="sight", stance="observed",
+                              at=25, text="Alive", quote="Bo saw")])
+        self.write(130, "She met him.")
+        self.record(130, [dict(event, at=70, quote="met him", stance="knows", text="Alive", source="sight")])
+
+        def view(n, *args):
+            return self.run_cli("--before", n, "perspective", *args)["results"]
+
+        self.assertEqual(view(3, "--subject", "Xu", "--scene", 2, "--at", 15)[0]["stance"], "heard")
+        self.assertFalse(view(80, "--reader"))
+        self.assertEqual(view(90, "--reader")[0]["text"], "Alive")
+        self.assertFalse(view(90, "--subject", "Shopkeeper", "--at", 40))
+        self.assertEqual(view(131, "--subject", "Xu", "--at", 40)[0]["stance"], "believes")
+        self.assertEqual(view(131, "--subject", "Xu", "--at", 71)[0]["text"], "Alive")
+        self.assertEqual(self.run_cli("facts", "--kind", "knowledge")["total"], 2)
+        self.write(140, "Before the report she expected him home.")
+        self.record(140, [dict(event, quote="expected", at=8, text="Coming home")])
+        self.assertFalse(view(131, "--subject", "Xu", "--at", 9))
+        self.assertEqual(view(141, "--subject", "Xu", "--at", 71)[0]["text"], "Alive")
+        self.write(142, "Another rumor.")
+        self.record(142, [dict(kind="knowledge", subject="Xu", id="brother", text="Rumor",
+                               quote="rumor")])
+        result = self.run_cli("--before", 143, "perspective", "--subject", "Xu", "--at", 71)
+        self.assertFalse(result["results"])
+        self.assertTrue(result["review"])
+
+    def test_independent_evidence_and_changed_motive(self):
+        def fact(label, **fields):
+            return dict(kind="timeline", id=label, text=label, quote=label, anchor=label, **fields)
+
+        self.write(1, "mark training")
+        self.record(1, [fact("mark"), fact("training")])
+        self.write(2, "receipt")
+        self.record(2, [fact("receipt")])
+        self.write(3, "identity sale custody")
+        proof = [["1:mark", "1:training"]]
+        self.record(3, [fact("identity", supports=proof + [["2:receipt"]]),
+                        fact("sale", causes=proof), fact("custody")])
+        self.write(4, "deduction")
+        self.record(4, [fact("deduction", supports=[["3:identity"]])])
+        preview = self.run_cli("impact", "1:mark")["results"]
+        self.assertEqual([r["alternative_survives"] for r in preview], [True, False])
+        self.assertEqual(self.run_cli("impact", "1:mark", "2:receipt")["total"], 3)
+        self.write(1, "mark training unrelated edit")
+        self.record(1, [fact("mark"), fact("training")])
+        self.assertEqual(self.run_cli("review")["total"], 0)
+        self.write(1, "training")
+        self.record(1, [fact("training")])
+        self.assertEqual(self.run_cli("review")["total"], 2)
+        self.assertEqual(self.run_cli("facts", "--id", "identity")["total"], 1)
+        self.write(2, "No paper trail.")
+        ids = {e["id"] for e in self.run_cli("facts")["results"]}
+        self.assertEqual(ids, {"training", "sale", "custody"})
+        self.assertEqual(self.run_cli("review")["total"], 3)
+        self.write(5, "cycle")
+        self.run_cli("record", 5, data=dict(rev=self.run_cli("read", 5)["rev"], summary="Test",
+                                             events=[fact("cycle", supports=[["5:cycle"]])]), fail=True)
+
+    def test_accept_and_restore_preserve_edits(self):
+        draft = self.root / "drafts" / "adopt.md"
+        draft.write_bytes(b"\xef\xbb\xbfOriginal.\r\n")
+        args = (90, "--draft", draft.name)
+        pre = self.run_cli("prepare", *args)
+        accept = ("accept", *args, "--base", pre["base"], "--candidate", pre["candidate"])
+        draft.write_bytes(b"Changed.")
+        self.run_cli(*accept, fail=True)
+        self.assertFalse(list(self.folder.iterdir()))
+        draft.write_bytes(b"\xef\xbb\xbfOriginal.\r\n")
+        self.assertEqual(self.run_cli(*accept)["status"], "created")
+        self.assertEqual(self.run_cli(*accept)["status"], "already accepted")
+        self.assertEqual(self.run_cli("status")["pending"], 1)
+        self.record(90, [])
+        path = self.folder / "0090.md"
+        self.assertEqual(path.read_bytes(), draft.read_bytes())
+        path.write_bytes(b"Author edit.")
+        conflict = self.run_cli(*accept)
+        self.assertEqual(conflict["status"], "conflict")
+        self.assertEqual((self.root / conflict["proposal"]).read_bytes(), draft.read_bytes())
+        snap = self.run_cli("snapshots", 90)
+        self.assertIn(pre["candidate"], snap["snapshots"])
+        self.assertEqual(self.run_cli("accept", 90, "--restore", pre["candidate"], "--base",
+                                     snap["current"], "--candidate", pre["candidate"])["status"],
+                         "merge required")
+        self.assertEqual(path.read_bytes(), b"Author edit.")
+        self.run_cli("prepare", 90, "--draft", "../0090.md", fail=True)
+        self.run_cli("--before", 90, "snapshots", 90, fail=True)
+        self.run_cli("prepare", 90, "--restore", "0" * 64, fail=True)
+
+    def test_concurrent_accept(self):
+        from concurrent.futures import ThreadPoolExecutor
+        jobs = []
+        for name in ("one.md", "two.md"):
+            (self.root / "drafts" / name).write_text(name)
+            pre = self.run_cli("prepare", 7, "--draft", name)
+            jobs.append(("accept", 7, "--draft", name, "--candidate", pre["candidate"], "--base", "new"))
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(lambda args: self.run_cli(*args), jobs))
+        self.assertEqual(sorted(r["status"] for r in results), ["conflict", "created"])
+        bodies = {(self.folder / "0007.md").read_text()}
+        bodies.update((self.root / r["proposal"]).read_text() for r in results if "proposal" in r)
+        self.assertEqual(bodies, {"one.md", "two.md"})
+
+    def test_partial_import_and_local_payoff(self):
+        self.write(91, "The old trail. A sound. A bell.")
+        imported = dict(kind="thread", id="older", status="partial", quote="old trail",
+                        text="Known route", import_reason="Only volume two is available")
+        local = dict(kind="thread", id="sound", status="resolved", question="What rang?",
+                     quote="A bell.", text="Identified", answer="A bell", setup="A sound.")
+        self.record(91, [imported, local])
+        self.assertEqual(self.run_cli("facts", "--open")["total"], 1)
+        self.write(92, "A bell. A sound.")
+        self.run_cli("record", 92, data=dict(rev=self.run_cli("read", 92)["rev"], summary="Order",
+                                             events=[dict(local, id="other")]), fail=True)
+
+    def test_ambiguous_knowledge_and_stale_source(self):
+        self.write(1, "Rain.")
+        self.record(1, [dict(kind="timeline", id="rain", text="Rain", quote="Rain", anchor="rain")])
+        self.write(2, "A heard. A doubted.")
+        event = dict(kind="knowledge", id="w", subject="A", scene=1, at=20, quote="heard",
+                     text="Heard", supports=[["1:rain"]])
+        self.record(2, [event, dict(event, scene=2, text="Doubt", quote="doubted")])
+        args = ("--before", 3, "perspective", "--subject", "A", "--at", 25)
+        self.assertEqual(self.run_cli(*args)["review"][0]["reason"], "ambiguous story order")
+        self.write(1, "Sun.")
+        self.assertEqual(self.run_cli(*args)["review"][0]["reason"], "review changed evidence")
+        self.assertEqual(self.run_cli("context")["recent"], [])
+
+    def test_legacy_record_dependencies(self):
+        import sqlite3
+        # Seed original note payloads with the old shared key chain.
+        for n, person in enumerate(("A", "B"), start=1):
+            self.write(n, person)
+            ch = self.run_cli("read", n)
+            record = dict(summary=person, depends=[], events=[
+                dict(kind="knowledge", id="same", subject=person, quote=person, text=person)])
+            with sqlite3.connect(self.root / ".serial-fiction/memory.sqlite3") as db:
+                db.execute("INSERT INTO notes(n,rev,payload,deps) VALUES (?,?,?,?)",
+                           (n, ch["rev"], json.dumps(record), "{}" if n == 1 else '{"1":1}'))
+        self.assertEqual(self.run_cli("status")["recorded"], 2)
+        self.assertEqual(self.run_cli("facts")["total"], 2)
+        self.assertTrue(self.run_cli("record", 2, data=dict(record, rev=ch["rev"]))["unchanged"])
+        self.write(1, "Edited")
+        self.assertEqual(self.run_cli("status")["pending"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()

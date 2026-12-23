@@ -10,6 +10,8 @@ She can hope. She can try his name. The two knocks alone can no longer tell her 
 
 ## What it helps with
 
+- **Flashbacks and dramatic irony.** Recover a character's belief at an earlier moment while tracking what readers have seen on the current page. See the [pawnshop example](docs/book-memory.md#the-pawnshop).
+- **Safe revisions.** Preview which deductions and motives rely on a passage. Keep the author's file when two versions compete and retain a separate proposal for merging.
 - **Long-term book memory.** In a local book workspace, the agent checks accepted chapters, extracts evidence, and retrieves earlier scenes, character knowledge, directed relationships, clues, and world rules. It flags affected records when a source changes.
 - **Long serials.** Plan the next arc in detail and keep distant choices open. Bring a moment from the first chapters back in the last chapters with a different outcome. See [The last crossing](examples/last-crossing.md) for a return from chapter 2 to chapter 1,086.
 - **Difficult scenes.** When a pivotal reaction feels generic, look up comparable scenes in fiction if search is available. Study the craft and write a new scene grounded in this cast. Try a short sentence where the character's control gives way.
@@ -58,10 +60,12 @@ dest="$book/.agents/skills/serial-fiction"
 test -d "$book" && mkdir -p "$book/.agents/skills" && mkdir "$dest" &&
   cp -R SKILL.md references "$dest/" &&
   mkdir "$dest/tools" &&
-  cp tools/memory.py tools/count_chapter.py "$dest/tools/"
+  cp tools/{memory,manuscript,story_state,count_chapter}.py "$dest/tools/"
 ```
 
 For memory in an existing private project, designate a `chapters/` directory containing only adopted, numbered chapter files. The Python tools are optional for prose-only work. Keep drafts, private notes, and `.serial-fiction/` outside public version control.
+
+To upgrade an existing installation, back up the private book first. Refresh SKILL.md, references and all four Python files together. The tool reads earlier records in place. See [upgrading a book](docs/book-memory.md#upgrading-a-book).
 
 ## Defaults you can override
 

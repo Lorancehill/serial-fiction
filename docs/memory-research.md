@@ -20,6 +20,15 @@ These observations come from source and documentation review. They are not bench
 
 [Google's Gem documentation](https://support.google.com/gemini/answer/15146780?hl=en) explains how a linked Drive file can supply updated knowledge. This does not establish automatic writes to a local book. A plain web session receives a handoff from the author. A local session can produce a current context snapshot for that handoff.
 
+## Evidence and scene order
+
+The local helper keeps a thread tied to one question, records individual evidence links and reconstructs a holder's state from a bounded history. The following sources informed the design.
+
+- [InkOS](https://github.com/Narcooo/inkos/blob/9a46f831a14d9b1e18dfa88ad578b26a6f395241/packages/core/src/utils/hook-arbiter.ts) distinguishes a proposed question from an update to an existing ID. [NovelAgent](https://github.com/shjkea/NovelAgent/blob/8454a876c0e1b73b9831317051eff95ff2475b00/tests/test_repair_rollback_scope.py) tests preservation of later edits.
+- [PercepToM](https://aclanthology.org/2024.emnlp-main.1105/) motivates recording access to a statement and belief in it separately. [Flashback generation](https://aclanthology.org/2022.naacl-main.104/) motivates explicit relative event order.
+- [Provenance Semirings](https://web.cs.ucdavis.edu/~green/papers/pods07.pdf) describes alternative and joint support. Our implementation restricts source references to earlier chapters and separately tracks stated motives.
+- [SQLite transactions](https://sqlite.org/lang_transaction.html) coordinate database writers. [File linking](https://man7.org/linux/man-pages/man2/link.2.html) protects an occupied pathname when publishing a new file. The helper recovers unfinished indexing from the accepted files.
+
 ## Unresolved
 
 An exact quote proves that the words exist. It cannot establish the truth of a speaker's claim, the importance of a clue, or every connection between chapters. Implicit dependencies may escape automated invalidation. Historical queries follow publication order and the currently accepted text. They cannot reconstruct a character's personal timeline without recorded evidence. The scale test uses synthetic text and does not evaluate a model's reading accuracy. Client-specific performance and actual Gemini extraction quality require separate trials.

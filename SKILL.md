@@ -11,6 +11,8 @@ The author owns the ending, the private truth, and the final cut. Follow the req
 
 For an ongoing book, first consult [Book memory](references/memory.md). In a local book workspace, automatically check for new or revised sources, retrieve relevant evidence before writing, and record changes after explicit acceptance. Handle extraction and verification yourself. Without local tools, use the provided text and handoff mode. Never silently promote a draft, a hypothesis, or an author-only secret to established fact.
 
+For a flashback or reveal, reconstruct the viewpoint character's experience at that moment and the reader's disclosures at this page. Verify the route by which each person learned a decisive fact. For revisions, protect the author's latest file and trace affected motives through the evidence links. Treat a callback as a payoff only when the recorded question has an answer.
+
 ## Long serial defaults
 
 For a new full-length web novel, plan for more than 1,000 chapters. For a full chapter in Chinese, target 2,100–2,400 body characters, aiming near 2,250 on the first pass. Explicit requests and established book settings take priority. Respect shorter projects, existing endings, scene samples, excerpts, partial continuations, and local edits. Do not convert the Chinese target into English words.

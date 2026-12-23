@@ -8,9 +8,12 @@ import sqlite3
 import sys
 from pathlib import Path
 
-KINDS = ("person", "relation", "knowledge", "world", "thread", "item", "timeline", "opening")
+import manuscript
+import story_state
+from story_state import CLOSED, identity
+
+KINDS = ("person", "relation", "knowledge", "disclosure", "world", "thread", "item", "timeline", "opening")
 STATES = ("planted", "developed", "partial", "resolved", "retired")
-CLOSED = {"resolved", "retired"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS versions(
     n INTEGER, rev TEXT, body TEXT NOT NULL, PRIMARY KEY(n,rev));
@@ -33,7 +36,7 @@ def nonempty(value, size):
     return isinstance(value, str) and value.strip() and len(value) <= size
 
 
-def read_sources(root, before=None):
+def read_sources(root, before=None, paths=None):
     chapters = root / "chapters"
     require(chapters.is_dir() and not chapters.is_symlink(), "Expected a local chapters/ folder")
     sources = {}
@@ -51,10 +54,12 @@ def read_sources(root, before=None):
         require(body.strip(), f"Empty chapter {n}")
         rev = hashlib.sha256(body.encode("utf-8")).hexdigest()[:24]
         sources[n] = (rev, body)
+        if paths is not None:
+            paths[n] = path
     return dict(sorted(sources.items()))
 
 
-def validate(data, rev, body):
+def validate(data, rev, body, n):
     fields = {"rev", "summary", "events", "depends", "previous"}
     require(isinstance(data, dict) and not data.keys() - fields, "Invalid record fields")
     require(data.get("rev") == rev, "Source changed. Read this chapter again.")
@@ -62,14 +67,17 @@ def validate(data, rev, body):
     events = data.get("events")
     require(isinstance(events, list), "events must be a list")
     seen = set()
+    anchors = set()
+    scenes = {}
     for i, event in enumerate(events):
         label = f"Event {i + 1}: "
         allowed = {"kind", "id", "text", "quote", "keys", "status", "due", "subject", "target"}
+        allowed.update({"scene", "at", "stance", "source", "anchor", "supports", "causes",
+                        "question", "answer", "setup", "reason", "reopen", "mention_only", "import_reason"})
         require(isinstance(event, dict) and not event.keys() - allowed, label + "invalid fields")
         kind, key = event.get("kind"), event.get("id")
         require(kind in KINDS and nonempty(key, 100), label + "invalid kind or id")
-        require((kind, key) not in seen, label + "use one final state per kind and id")
-        seen.add((kind, key))
+        require(isinstance(kind, str), label + "invalid kind")
         require(nonempty(event.get("text"), 500), label + "missing state text")
         quote = event.get("quote")
         require(nonempty(quote, 300) and quote in body, label + "quote absent from accepted text")
@@ -86,10 +94,20 @@ def validate(data, rev, body):
             require("target" not in event, label + "unexpected target")
         if kind == "thread":
             require(event.get("status") in STATES, label + "invalid thread status")
-            if "due" in event:
+            if event.get("due") is not None:
                 require(type(event["due"]) is int and event["due"] > 0, label + "invalid due")
         else:
-            require("status" not in event and "due" not in event, label + "thread-only field")
+            require(not {"status", "due", "mention_only"}.intersection(event), label + "thread-only field")
+        story_state.validate_event(event, n, body)
+        if "anchor" in event:
+            require(event["anchor"] not in anchors, label + "duplicate anchor")
+            anchors.add(event["anchor"])
+        state_key = identity(event)
+        if state_key in seen:
+            require(kind in ("knowledge", "disclosure") and scenes[state_key] and
+                    event.get("scene", 0) > scenes[state_key], label + "duplicate state or unordered scenes")
+        seen.add(state_key)
+        scenes[state_key] = event.get("scene")
     deps = data.get("depends", [])
     require(isinstance(deps, list) and all(type(x) is int for x in deps), "Invalid dependencies")
     return {"summary": data["summary"], "events": events, "depends": sorted(set(deps))}
@@ -104,7 +122,7 @@ def bind(payload, heads, valid):
     """Pin explicit sources and the previous mention of each changed state."""
     parents = set(payload["depends"])
     for event in payload["events"]:
-        n = heads.get((event["kind"], event["id"]))
+        n = heads.get(identity(event) if payload.get("format") == 2 else (event["kind"], event["id"]))
         if n is not None:
             parents.add(n)
     return {str(n): valid.get(n) for n in sorted(parents)}
@@ -113,9 +131,12 @@ def bind(payload, heads, valid):
 class Book:
     def __init__(self, db, sources, before=None):
         self.db, self.sources = db, sources
+        self.before = before
         self.pending, self.valid, self.heads = {}, {}, {}
         self.notes, self.current, self.events = {}, {}, []
         self.keys = {}
+        self.anchors, self.issues = {}, []
+        self.incomplete = {}
         sql = """SELECT n,seq,rev,payload,deps FROM notes
                  WHERE seq IN (SELECT max(seq) FROM notes GROUP BY n)"""
         for n, seq, rev, data, deps in db.execute(sql):
@@ -136,13 +157,21 @@ class Book:
             else:
                 self.valid[n] = seq
             for event in payload["events"]:
-                key = (event["kind"], event["id"])
+                key = identity(event)
                 self.heads[key] = n
+                self.heads[key[:2]] = n
                 if n in self.pending:
+                    self.incomplete[key] = n
+                    self.current.pop(key, None)
+                    continue
+                if not story_state.evaluate(event, n, payload.get("pins", {}), self.anchors, self.issues):
+                    self.incomplete[key] = n
                     self.current.pop(key, None)
                     continue
                 position = body.index(event["quote"])
                 item = dict(event, chapter=n, line=body.count("\n", 0, position) + 1)
+                if event["kind"] == "thread":
+                    story_state.thread_view(item, self.current.get(key))
                 self.events.append(item)
                 self.current[key] = item
                 self.keys.setdefault(key, set()).update(names_for(event))
@@ -151,21 +180,29 @@ class Book:
         numbers = list(self.sources)
         return {"accepted": len(numbers), "last": numbers[-1] if numbers else None,
                 "recorded": len(self.valid), "pending": len(self.pending),
+                "evidence_reviews": len(self.issues),
                 "needs_review": list(self.pending.items())[:12],
                 "removed": self.missing[:12], "removed_count": len(self.missing)}
 
     def record(self, n, data):
         require(n in self.sources, "Missing accepted chapter")
         rev, body = self.sources[n]
-        payload = validate(data, rev, body)
+        payload = validate(data, rev, body, n)
         prev = self.notes.get(n)
+        if n in self.valid and payload == prev[2]:
+            return {"chapter": n, "seq": prev[0], "unchanged": True}
+        require(all(0 < p < n for p in payload["depends"]), "Only earlier dependencies allowed")
+        # The predecessor map must be evaluated before this chapter, never after it.
+        prior = Book(self.db, {k: v for k, v in self.sources.items() if k < n}, before=n)
+        for event in payload["events"]:
+            if event["kind"] == "thread":
+                story_state.validate_thread(event, prior.current.get(identity(event)))
+        payload["format"] = 2
+        payload["pins"] = story_state.pin_links(payload["events"], prior.anchors)
         if n in self.valid and payload == prev[2]:
             return {"chapter": n, "seq": prev[0], "unchanged": True}
         require(data.get("previous", 0) == (prev[0] if prev else 0),
                 "Previous record changed. Read again and include previous.")
-        require(all(0 < p < n for p in payload["depends"]), "Only earlier dependencies allowed")
-        # The predecessor map must be evaluated before this chapter, never after it.
-        prior = Book(self.db, {k: v for k, v in self.sources.items() if k < n}, before=n)
         deps = bind(payload, prior.heads, prior.valid)
         require(None not in deps.values(), "Record or review the earlier dependencies first")
         cur = self.db.execute("INSERT INTO notes(n,rev,payload,deps) VALUES(?,?,?,?)",
@@ -180,7 +217,7 @@ class Book:
             seq, _, payload, _ = self.notes[n]
             result["previous"] = seq
             if n in self.valid:
-                result["record"] = payload
+                result["record"] = {k: payload[k] for k in ("summary", "events", "depends")}
         if n in self.pending:
             result["review"] = self.pending[n]
         return result
@@ -204,7 +241,8 @@ class Book:
             haystack = "\n".join([*names, row["text"], row["quote"]]).casefold()
             direct = sum(t in haystack for t in terms)
             related = any(t in haystack for t in aliases)
-            if terms and not direct and not related:
+            if terms and not direct and not related and not any(
+                    term in name.casefold() for term in terms for name in self.keys[identity(row)]):
                 continue
             ranked.append((direct, row["chapter"], row))
         ranked.sort(key=lambda x: x[:2], reverse=True)
@@ -225,9 +263,10 @@ class Book:
 
     def context(self, terms, limit):
         result = self.coverage()
+        flagged = {issue["chapter"] for issue in self.issues}
         recent = list(self.sources)[-3:]
         result["recent"] = [{"chapter": n, "summary": self.notes[n][2]["summary"]}
-                            for n in recent if n in self.valid]
+                            for n in recent if n in self.valid and n not in flagged]
         if recent:
             result["ending"] = self.sources[recent[-1]][1][-550:]
         auto = set()
@@ -243,9 +282,28 @@ class Book:
         threads.sort(key=lambda x: (x.get("due", 10**10), x["chapter"]))
         result["open_count"] = len(threads)
         result["watch"] = threads[:min(5, limit)]
+        point = self.before or (result["last"] or 0) + 1
+        due = [row["id"] for row in threads if row.get("due", point + 1) <= point]
+        result["due_count"] = len(due)
+        result["due_overflow"] = due[len(result["watch"]):][:limit]
         result["rules"] = self.facts(set(), "world")[:3]
         result["opening"] = self.facts(set(), "opening")[:2]
-        result["passages"] = self.find(focus)[:min(4, limit)] if focus else []
+        passages = self.find(focus) if focus else []
+        direct = {hit["chapter"] for hit in passages[:min(4, limit)]}
+        linked = {}
+        aliases = self.matching(focus)
+        for row in result["relevant"]:
+            n = row["chapter"]
+            if not focus or n in direct or n in linked:
+                continue
+            key = identity(row)
+            if not aliases.intersection(name.casefold() for name in self.keys[key]):
+                continue
+            body = self.sources[n][1]
+            pos = body.index(row["quote"])
+            linked[n] = dict(chapter=n, line=row["line"], via="evidence",
+                             excerpt=body[max(0, pos - 70):pos + len(row["quote"]) + 70])
+        result["passages"] = (passages[:1] + list(linked.values()) + passages[1:])[:min(4, limit)]
         return result
 
 
@@ -274,7 +332,8 @@ def execute(root, args):
     if cmd == "plans":
         require(args.before is None, "Private notes have no historical cutoff")
         return private_search(root, terms, args)
-    require(cmd not in ("record", "batch") or args.before is None, "Cannot write in historical view")
+    require(cmd not in ("record", "batch", "accept", "prepare", "snapshots") or args.before is None,
+            "Cannot write in historical view")
     if cmd in ("record", "batch"):
         data = json.loads(Path(args.file).read_text(encoding="utf-8-sig")
                           if args.file else sys.stdin.buffer.read().decode("utf-8-sig"))
@@ -288,14 +347,28 @@ def execute(root, args):
     try:
         db.executescript(SCHEMA)
         db.execute("BEGIN IMMEDIATE")
-        sources = read_sources(root, args.before)
+        cutoff = args.before
+        if cmd == "perspective" and args.scene and cutoff:
+            cutoff += 1
+        paths = {}
+        sources = read_sources(root, cutoff, paths)
         known = set(db.execute("SELECT n,rev FROM versions"))
         db.executemany("INSERT INTO versions VALUES(?,?,?)",
                        ((n, rev, body) for n, (rev, body) in sources.items() if (n, rev) not in known))
-        book = Book(db, sources, before=args.before)
+        book = Book(db, sources, before=cutoff)
         if cmd == "status":
             result = book.coverage()
             result["queue"] = page(list(book.pending.items()), args)
+        elif cmd in ("prepare", "accept"):
+            result = manuscript.adopt(root, args, paths)
+        elif cmd == "snapshots":
+            result = manuscript.snapshots(root, args.chapter, paths)
+        elif cmd == "perspective":
+            result = story_state.perspective(book, args)
+        elif cmd == "impact":
+            result = page(story_state.impact(book, args.anchor), args)
+        elif cmd == "review":
+            result = page(book.issues, args)
         elif cmd == "pending":
             result = book.coverage()
             result["chapters"] = [book.read(n) for n in list(book.pending)[args.offset:][:min(args.limit, 8)]]
@@ -329,6 +402,11 @@ def execute(root, args):
                     rows = [row for row in rows if row.get(field) == value]
             if args.open:
                 rows = [r for r in rows if r["kind"] == "thread" and r["status"] not in CLOSED]
+            if args.due:
+                point = args.before or (book.coverage()["last"] or 0) + 1
+                rows = [r for r in rows if r["kind"] == "thread" and r["status"] not in CLOSED
+                        and r.get("due", point + 1) <= point]
+                rows.sort(key=lambda r: r["due"])
             result = {**book.coverage(), **page(rows, args)}
         elif cmd == "context":
             result = book.context(terms, args.limit)
@@ -356,6 +434,25 @@ def main():
     parser.add_argument("--offset", type=int, default=0)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("status", help="Check accepted sources and extraction queue")
+    commands.add_parser("review", help="Inspect broken evidence and causal links")
+    commands.add_parser("impact", help="Preview loss of named evidence").add_argument("anchor", nargs="+")
+    commands.add_parser("snapshots", help="List byte-exact chapter backups").add_argument("chapter", type=int)
+    view = commands.add_parser("perspective", help="Rebuild knowledge before a scene")
+    holder = view.add_mutually_exclusive_group(required=True)
+    holder.add_argument("--subject")
+    holder.add_argument("--reader", action="store_true")
+    view.add_argument("--at", type=int)
+    view.add_argument("--scene", type=int)
+    view.add_argument("--id")
+    for name in ("prepare", "accept"):
+        sub = commands.add_parser(name)
+        sub.add_argument("chapter", type=int)
+        source = sub.add_mutually_exclusive_group(required=True)
+        source.add_argument("--draft")
+        source.add_argument("--restore")
+        if name == "accept":
+            sub.add_argument("--base", required=True)
+            sub.add_argument("--candidate", required=True)
     commands.add_parser("pending", help="Read a batch of chapters awaiting extraction")
     commands.add_parser("batch", help="Record up to eight chapters atomically").add_argument(
         "--file", help="JSON array file, default stdin")
@@ -369,6 +466,7 @@ def main():
             sub.add_argument("--target", help="Exact relationship target")
             sub.add_argument("--history", action="store_true")
             sub.add_argument("--open", action="store_true")
+            sub.add_argument("--due", action="store_true")
     for name in ("read", "archive", "record"):
         sub = commands.add_parser(name)
         sub.add_argument("chapter", type=int)

@@ -22,7 +22,8 @@ The agent handles the commands and records. The author never needs to prepare a 
 | `drafts/` | Working copies. Never indexed. |
 | `private/*.md` | Optional private intentions, world rules still off page, and possible endings. Only the plans query searches this folder. |
 | `.serial-fiction/memory.sqlite3` | Observed chapter snapshots, agent-written summaries, evidence and record revisions. Keep this file with the book. |
-| `.agents/skills/serial-fiction/` | Private copy of the skill, references, and two local helpers. |
+| `.serial-fiction/originals/` | Exact byte snapshots retained by snapshots, prepare and accept, including proposed drafts. |
+| `.agents/skills/serial-fiction/` | Private copy of the skill, references and local Python helpers. |
 | `GEMINI.md` and `AGENTS.md` | Workspace instructions for clients that read them. |
 
 There is no background process, API key, vector service, or installed package. Each local invocation checks current accepted files. The Python helper never calls a model or sends a network request. The writing client may send selected context to its model provider. The database is unencrypted and retains observed old versions, including text removed from the active book. Back up the whole private folder with the tool idle. Ignore rules help prevent accidental Git additions and do not provide access control.
@@ -55,6 +56,51 @@ python3 "$M" archive 17
 **Corrections.** An edited chapter immediately remains searchable as prose. Earlier extraction for it is withheld from current results, along with affected recorded dependencies. The queue guides re-reading. A removed file appears in the removed list, and the active timeline uses only surviving chapters. Archive inspection is explicit. An unobserved edit between scans cannot be recovered. To restore a historical passage, have the agent show it first and explicitly accept the restored version.
 
 **Moving to a browser.** Ask your local agent to save a targeted context result and the relevant source passages as a private handoff. Attach only what you want the web client to see. Without local tools the Gem can prepare an updated note for you to save. It cannot maintain the SQLite file by itself.
+
+## Upgrading a book
+
+With the agent idle, keep a backup of the private folder. Copy the new SKILL.md, references and tools/{memory,story_state,manuscript,count_chapter}.py into the existing private skill directory. Keep any local customizations. The database uses the original tables. Older records retain their dependency interpretation. New records distinguish holders and directions and can pin individual source events. Re-extract relevant legacy scenes as needed for dates and reader disclosures. Check status and review after an upgrade. The standalone web Gem uses a handoff.
+
+## The pawnshop
+
+In chapter 3 Xu He hears that her brother died. In chapter 80 readers see him alive. At the pawnshop in chapter 90 she still needs money for his grave. Chapter 130 brings them together. Chapter 131 returns to the sale. Keep the earlier belief when writing the flashback.
+
+These are example events inside separate chapter records. Supply the actual revision, summary and evidence from each chapter. Chapter 3 uses two changes to one proposition.
+
+```json
+[
+  {"kind":"knowledge","id":"brother","subject":"Xu","scene":1,"at":10,"source":"examiner","stance":"heard","text":"He reported a death.","quote":"Your brother died.","anchor":"report"},
+  {"kind":"knowledge","id":"brother","subject":"Xu","scene":2,"at":20,"source":"examiner","stance":"believes","text":"She believes her brother dead.","quote":"She believed him.","anchor":"belief"}
+]
+```
+
+For chapter 80 record a disclosure, for chapter 90 the sale with its motive, and for chapter 130 the reunion. Each line belongs to its own chapter's events array.
+
+```jsonl
+{"kind":"disclosure","id":"brother","scene":1,"text":"Readers see him alive.","quote":"Her brother paid for the tea."}
+{"kind":"item","id":"coat","text":"The shopkeeper owns the coat.","quote":"She sold the coat to pay for his grave.","causes":[["3:belief"]],"anchor":"sale"}
+{"kind":"knowledge","id":"brother","subject":"Xu","scene":1,"at":70,"source":"reunion","stance":"knows","text":"He survived.","quote":"She recognized her brother."}
+```
+
+```bash
+python3 "$M" --before 131 perspective --subject Xu --at 40
+python3 "$M" --before 131 perspective --reader
+python3 "$M" --before 131 perspective --subject Xu --at 71
+python3 "$M" --before 3 perspective --subject Xu --scene 2 --at 20
+python3 "$M" impact 3:belief
+python3 "$M" review
+python3 "$M" --before 91 facts --due
+```
+
+The first query returns the belief at the sale. The second returns the disclosure. The third returns the reunion. The fourth returns only the report. A holder with an undated event or conflicting latest positions needs review. Missing scene tags are excluded within the cutoff chapter. The tool uses integer order and leaves uncertain dates to the agent. The point-of-view query returns selected records and source quotes for planning. Use raw prose in a fresh session for a blind reading.
+
+An anchor is local to a chapter. Changing its evidence or meaning invalidates its old use. Identical events can survive unrelated prose edits after re-extraction. For a conclusion use supports, for an observed action use causes. In either field, [["3:a","4:b"],["6:c"]] means both a and b together or c alone. An inference loses current status when every path fails. An observed sale keeps its place when its motive fails. Review lists lost paths. Impact previews potential loss before editing. Both follow explicit evidence groups. A full chapter dependency still queues the whole record. Automatic interpretation of unrecorded links remains the agent's responsibility.
+
+## Accepting and recovering text
+
+Use `snapshots 90` before revision to preserve the live bytes. Run `prepare 90 --draft chosen.md` on a complete file inside drafts. Check the returned base and candidate against the author's choice. After approval, run `accept 90 --draft chosen.md --base BASE --candidate HASH` with those exact values. For a saved snapshot replace `--draft chosen.md` in both calls with `--restore HASH`. Treat snapshots as private, including rejected drafts. Use archive to inspect earlier normalized chapter text.
+
+The SQLite writer transaction coordinates helper processes. A new chapter requires a filesystem supporting hard links. A conflicting save or an existing chapter produces a separate proposal in drafts for the author to merge. After any interruption, check the live file, status and review before resuming indexing. An identical retry recognizes accepted content. An external editor can still edit files independently. Avoid creating another name for the same number while accepting a chapter.
 
 ## Verification
 
