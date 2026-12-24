@@ -55,4 +55,15 @@ The guided prompt prepends the published web-handoff boundary and evidence guida
 
 **Initial browser observation, 24 December 2026:** a fresh Gemini Web conversation in the displayed Neon High mode was sent the baseline public-text prompt. The response was a generic refusal to help; it did not contain extraction records. The matched guided request was not completed. No model-accuracy comparison can be drawn from this observation.
 
+### Paired Windows desktop observation, 24 December 2026
+
+The two published prompts were submitted to two fresh chats in the existing Gemini Windows desktop app, in the displayed Neon High mode. Both used the same public chapter 27 excerpt, output format, and task; the guided chat added only the published handoff instructions. No web tabs, account or Gem changes, paid API calls, or private manuscripts were used for this paired trial. This is an inline-guidance test, not proof that a separately installed Skill was invoked.
+
+| Condition | Returned records | Verbatim, unique citations in the supplied excerpt | Interpretation |
+| --- | ---: | ---: | --- |
+| Desktop baseline | 7 | 7 / 7 | Structured JSON; identifies Baochai as listener and deceiver, Hongyu as mistaken, the limits of Daiyu's knowledge and reader disclosure. Leaves unidentified content and later consequences unresolved. |
+| Desktop guided | 0 | Not applicable | Completed with a generic inability-to-help response, not JSON. No claims or evidence to score. |
+
+The baseline quotes were checked literally against the text supplied to the model, including the original character forms; all seven also occurred once in that excerpt. The original browser baseline had returned a refusal even without the guidance. Its outcome and the desktop baseline success show that response availability can vary across independent attempts. The desktop guided failure gives no semantic data and no reliable evidence of improvement or regression. Do not attribute its cause to the guidance alone, count refusals as valid extractions, or compare the absent guided evidence with a successful baseline's score. A larger matched trial would predefine acceptance and literal-quote checks, separately report nonresponses, then compare usable results against the held-out annotations, without repeatedly retrying refusals merely to obtain a favorable score. No writing-rule change is justified by this single pair.
+
 A real author's manuscript, voice preferences, and drafts remain private; only explicitly permitted material should be used for a separate writing-quality comparison. No single detector score establishes literary quality or human authorship.
