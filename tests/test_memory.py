@@ -163,6 +163,87 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(self.run_cli("pending")["chapters"][0]["chapter"], 4)
 
 
+    def test_extraction_packet_respects_chapter_and_private_boundary(self):
+        alias = "\u6cb3\u9e1f"
+        prior_body = "Nell is " + alias + "."
+        body = alias + " closes the door."
+        self.write(1, prior_body)
+        self.record(1, [dict(kind="person", id="Nell", text="Alias", keys=[alias],
+                             quote=prior_body)])
+        self.write(2, body)
+        self.write(3, "FUTURE ACCEPTED SECRET")
+        self.record(3, [], summary="FUTURE RECORD SECRET")
+        (self.root / "private/notes.md").write_text("PRIVATE PLAN SECRET", encoding="utf-8")
+        (self.root / "drafts/0002.md").write_text("REJECTED DRAFT SECRET", encoding="utf-8")
+        packet = self.run_cli("extract", 2, alias)
+        self.assertEqual(packet["chapter"]["body"], body)
+        self.assertEqual(packet["chapter"]["rev"], self.run_cli("read", 2)["rev"])
+        self.assertEqual(packet["prior"]["last"], 1)
+        self.assertEqual(packet["prior"]["recorded"], 1)
+        self.assertEqual(packet["prior"]["relevant"][0]["id"], "Nell")
+        self.assertNotIn("SECRET", json.dumps(packet))
+        self.run_cli("--before", 3, "extract", 2, fail=True)
+        self.run_cli("extract", 0, fail=True)
+        prior = self.record(2, [], summary="Old reading")["seq"]
+        self.write(2, "The door was already open.")
+        revised = self.run_cli("extract", 2, alias)["chapter"]
+        self.assertEqual(revised["previous"], prior)
+        self.assertEqual(revised["review"], "revised")
+        self.assertNotIn("record", revised)
+        self.assertNotIn("Old reading", str(revised))
+
+    def test_record_check_is_not_a_commit_and_revalidates_source(self):
+        self.write(1, "Nell found a key.")
+        packet = self.run_cli("extract", 1)["chapter"]
+        data = dict(rev=packet["rev"], summary="Key found",
+                    events=[dict(kind="item", id="key", text="Nell has the key", quote="found a key")])
+        check = self.run_cli("record", 1, "--check", data=data)
+        self.assertTrue(check["preview"])
+        self.assertFalse(check["committed"])
+        self.assertEqual(check["coverage_if_committed"]["recorded"], 1)
+        self.assertNotIn("seq", check["candidates"][0])
+        self.assertEqual(self.run_cli("status")["recorded"], 0)
+        self.assertEqual(self.run_cli("facts")["total"], 0)
+        self.assertNotIn("previous", self.run_cli("read", 1))
+        self.write(1, "Nell found a coat.")
+        self.run_cli("record", 1, data=data, fail=True)
+        self.run_cli("record", 1, "--check", data=data, fail=True)
+        data["rev"] = self.run_cli("extract", 1)["chapter"]["rev"]
+        data["events"][0].update(id="coat", quote="found a coat", text="Nell has the coat")
+        self.run_cli("record", 1, "--check", data=data)
+        self.run_cli("record", 1, data=data)
+        self.assertEqual(self.run_cli("facts")["results"][0]["id"], "coat")
+        self.assertTrue(self.run_cli("record", 1, "--check", data=data)["candidates"][0]["unchanged"])
+
+    def test_batch_check_validates_dependencies_and_rolls_back(self):
+        self.write(1, "Nell heard the report.")
+        self.write(2, "Nell sold the coat.")
+        pending = self.run_cli("pending")["chapters"]
+        records = [
+            dict(chapter=1, rev=pending[0]["rev"], summary="The report", events=[
+                dict(kind="knowledge", id="brother", subject="Nell", scene=1, at=10,
+                     stance="heard", source="porter", quote="heard the report",
+                     text="The porter made a report", anchor="report")]),
+            dict(chapter=2, rev=pending[1]["rev"], summary="A decision", events=[
+                dict(kind="item", id="coat", quote="sold the coat", text="Coat sold",
+                     causes=[["1:report"]], anchor="sale")])
+        ]
+        check = self.run_cli("batch", "--check", data=records)
+        self.assertEqual(check["coverage_if_committed"]["recorded"], 2)
+        self.assertEqual(check["candidate_reviews"]["total"], 0)
+        self.assertFalse(check["candidate_pending"])
+        self.assertEqual(self.run_cli("status")["recorded"], 0)
+        self.assertEqual(self.run_cli("facts")["total"], 0)
+        self.assertTrue(all("seq" not in row for row in check["candidates"]))
+        records[1]["events"][0]["causes"] = [["1:missing"]]
+        self.run_cli("batch", "--check", data=records, fail=True)
+        self.assertEqual(self.run_cli("status")["recorded"], 0)
+        records[1]["events"][0]["causes"] = [["1:report"]]
+        commit = self.run_cli("batch", data=records)
+        self.assertEqual(commit["coverage"]["recorded"], 2)
+        self.assertEqual(self.run_cli("facts", "--id", "coat")["total"], 1)
+        self.assertEqual(self.run_cli("review")["total"], 0)
+
     def test_question_lifecycle_due_and_aliases(self):
         self.write(1, "The coat hid a button.")
         event = dict(kind="thread", id="T6", status="planted", quote="a button", due=3,

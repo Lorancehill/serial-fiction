@@ -332,6 +332,10 @@ def execute(root, args):
     if cmd == "plans":
         require(args.before is None, "Private notes have no historical cutoff")
         return private_search(root, terms, args)
+    if cmd == "extract":
+        require(args.before is None and 0 < args.chapter < 10**9,
+                "extract sets its own chapter boundary; use a positive chapter number")
+    preview = getattr(args, "check", False)
     require(cmd not in ("record", "batch", "accept", "prepare", "snapshots", "style-diff",
                         *style.WRITES) or args.before is None,
             "Cannot write in historical view")
@@ -351,6 +355,8 @@ def execute(root, args):
         cutoff = args.before
         if cmd == "perspective" and args.scene and cutoff:
             cutoff += 1
+        if cmd == "extract":
+            cutoff = args.chapter + 1
         paths = {}
         sources = read_sources(root, cutoff, paths)
         known = set(db.execute("SELECT n,rev FROM versions"))
@@ -394,13 +400,20 @@ def execute(root, args):
         elif cmd == "pending":
             result = book.coverage()
             result["chapters"] = [book.read(n) for n in list(book.pending)[args.offset:][:min(args.limit, 8)]]
+        elif cmd == "extract":
+            target = book.read(args.chapter)
+            earlier = {n: source for n, source in sources.items() if n < args.chapter}
+            prior = Book(db, earlier, before=args.chapter)
+            result = {"chapter": target, "prior": prior.context(terms, args.limit),
+                      "chapter_reviews": page([i for i in book.issues if i["chapter"] == args.chapter], args)}
         elif cmd == "read":
             result = book.read(args.chapter)
             if args.raw:
                 result = {k: result[k] for k in ("chapter", "rev", "body")}
         elif cmd == "record":
             result = book.record(args.chapter, data)
-            result["coverage"] = Book(db, sources).coverage()
+            book = Book(db, sources)
+            result["coverage"] = book.coverage()
         elif cmd == "batch":
             require(isinstance(data, list) and 1 <= len(data) <= 8, "Expected 1 to 8 records")
             written = []
@@ -443,7 +456,22 @@ def execute(root, args):
                                             (args.chapter, args.rev)).fetchone()[0]
                 result["records"] = [dict(seq=s, data=json.loads(p)) for s, p in db.execute(
                     "SELECT seq,payload FROM notes WHERE n=? AND rev=? ORDER BY seq", (args.chapter, args.rev))]
-        db.commit()
+        if preview:
+            # Use exactly the live record/batch validators and dependency pins,
+            # then discard the entire transaction. Candidate sequence numbers
+            # are not durable and must not be returned as previous tokens.
+            candidates = result["written"] if cmd == "batch" else [result]
+            selected = {row["chapter"] for row in candidates}
+            issues = [i for i in book.issues if i["chapter"] in selected]
+            result = {"preview": True, "committed": False,
+                      "candidates": [{k: v for k, v in row.items() if k not in ("seq", "coverage")}
+                                     for row in candidates],
+                      "coverage_if_committed": book.coverage(),
+                      "candidate_pending": [[n, reason] for n, reason in book.pending.items() if n in selected],
+                      "candidate_reviews": page(issues, args)}
+            db.rollback()
+        else:
+            db.commit()
         return result
     finally:
         db.close()
@@ -478,8 +506,12 @@ def main():
             sub.add_argument("--base", required=True)
             sub.add_argument("--candidate", required=True)
     commands.add_parser("pending", help="Read a batch of chapters awaiting extraction")
-    commands.add_parser("batch", help="Record up to eight chapters atomically").add_argument(
-        "--file", help="JSON array file, default stdin")
+    extract = commands.add_parser("extract", help="Read one accepted chapter and relevant earlier context")
+    extract.add_argument("chapter", type=int)
+    extract.add_argument("terms", nargs="*", help="Names, objects and short phrases from the chapter")
+    batch = commands.add_parser("batch", help="Record up to eight chapters atomically")
+    batch.add_argument("--file", help="JSON array file, default stdin")
+    batch.add_argument("--check", action="store_true", help="Validate the batch without committing records")
     for name in ("context", "facts", "find", "plans"):
         sub = commands.add_parser(name)
         sub.add_argument("terms", nargs="*", help="Separate names, objects and short phrases")
@@ -502,6 +534,7 @@ def main():
             sub.add_argument("--rev", help="Inspect an old snapshot outside current canon")
         else:
             sub.add_argument("--file", help="Agent-generated JSON file, default stdin")
+            sub.add_argument("--check", action="store_true", help="Validate the record without committing it")
     args = parser.parse_args()
     try:
         result = execute(args.book.resolve(), args)

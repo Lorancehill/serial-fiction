@@ -36,6 +36,7 @@ All examples below run from the book root. The writing agent can run them for yo
 M=.agents/skills/serial-fiction/tools/memory.py
 python3 "$M" status
 python3 "$M" --limit 3 pending
+python3 "$M" extract 863 Nell bell ferry
 python3 "$M" --before 863 context Nell bell ferry
 python3 "$M" --before 863 find "two knocks"
 python3 "$M" --before 863 read 17 --raw
@@ -52,6 +53,8 @@ python3 "$M" archive 17
 **Reading.** The context result includes recent valid summaries, the last accepted ending, relevant current states, selected world rules and opening anchors, upcoming or dormant threads, and a few original excerpts. The limit applies per section. Page through facts or search results with `--limit` and `--offset`. Search returns the first matching passage per chapter, ranked by the number of distinct terms and recency. Use read for the rest. Line numbers are one-based. Use the reader-only raw view for spoiler checks. Do not share a full context dump with beta readers.
 
 **Writing.** The agent follows the [record protocol](../references/memory.md). The program rejects stale revisions, missing or ambiguous quotes, duplicate state IDs within a chapter, and unavailable dependencies. Explicit dependencies cite earlier chapters. A later event for the same kind and ID also depends on its previous occurrence. A new event replaces the current value for that ID. Use separate IDs for each direction of a relationship or each independent rule.
+
+**Extraction and preview.** For a selected pending chapter, extract returns the complete accepted text and a bounded context assembled strictly from earlier accepted chapters. The result includes its live revision, previous record token when present, relevant existing IDs and evidence. Private plans, drafts and later chapters are outside the packet. Run record with --check or batch with --check and the same candidate JSON used for a real commit. The helper validates and simulates recording inside a transaction, shows hypothetical coverage and candidate evidence reviews, and rolls back candidate data. A preview may initialize the local memory schema. It does not prove that a quote entails the model's interpretation. Review against the text, then remove --check to write, and recheck status. A later source or record change still requires a fresh extraction.
 
 **Corrections.** An edited chapter immediately remains searchable as prose. Earlier extraction for it is withheld from current results, along with affected recorded dependencies. The queue guides re-reading. A removed file appears in the removed list, and the active timeline uses only surviving chapters. Archive inspection is explicit. An unobserved edit between scans cannot be recovered. To restore a historical passage, have the agent show it first and explicitly accept the restored version.
 

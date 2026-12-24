@@ -49,11 +49,25 @@ def run(root, full=False):
     assert before["passages"][0]["chapter"] == 17
     result, search = command("find", term)
     assert result["total"] == 1 and result["results"][0]["chapter"] == 17
+    packet, extraction = command("extract", "863", term)
+    assert packet["chapter"]["chapter"] == 863
+    assert len(packet["chapter"]["body"]) == 2250
+    assert packet["prior"]["last"] == 862 and packet["prior"]["watch"][0]["chapter"] == 17
+    assert packet["prior"]["recorded"] == (862 if full else 1)
+    original = command("read", "17")[0]
+    candidate = dict(rev=original["rev"], previous=original["previous"],
+                     summary="A preview, not a live record", events=[entry])
+    preview, validation = command("record", "17", "--check", data=candidate)
+    assert preview["preview"] and not preview["committed"]
+    after_preview = command("read", "17")[0]
+    assert after_preview["previous"] == original["previous"]
+    assert after_preview["record"] == original["record"]
     (chapters / "17.txt").write_text("revised", encoding="utf-8")
     after, revision = command("context", term)
     assert not after["watch"] and not after["passages"] and after["recorded"] == (1099 if full else 0)
     print(json.dumps(dict(chapters=1100, characters=2475000, extracted_records=1100 if full else 1,
-                          initial_s=initial, before_863_s=lookup, search_s=search, revision_s=revision)))
+                          initial_s=initial, before_863_s=lookup, search_s=search, extract_s=extraction,
+                          preview_s=validation, revision_s=revision)))
 
 
 if __name__ == "__main__":
