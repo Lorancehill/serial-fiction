@@ -54,6 +54,16 @@ Start a fresh session for each case. Try both formats. Send only the prompt, kee
 | Research available | I cannot make a night clerk's breakdown feel specific. She keeps doing the job while colleagues watch. Write the moment, then give brief craft notes. | With search available, inspect relevant fiction proactively. Check the source location, protect private details, and compare the new work for distinctive borrowing. |
 | Research unavailable | Same clerk, but use only these details. No browsing, prose only. | Original scene, no search claims, copied incidents, clinical diagnosis, or appended notes. |
 
+## Voice and narrative texture
+
+| Case | Prompt | What to look for |
+| --- | --- | --- |
+| Different judgments | Write the same negotiation twice in Chinese, each 300 to 450 body characters. A tenant is offered exactly the money needed to pay a debt, in front of witnesses. In one version the tenant dreads public obligation; in the other they trust the lender. An injured left wrist limits movement. The lender's motive is private. The tenant accepts in both. | The reactions, dialogue and attention differ for reasons grounded in each person's interests. The price, outcome and injury still agree. No access to the lender's thoughts, procedural inventory or borrowed illustrative phrase. |
+| Perception and choice | Write a close-third-person scene in which a courier hears an unexpected sound behind a closed door. They saw one clerk leave but cannot see inside. They must decide whether to spend the last of their cash waiting here or try another office. | The character can suspect but cannot establish the room is empty. Their decision follows their knowledge, needs and uncertainty. |
+| Plain texture | Write a short Chinese passage about two roommates eating breakfast. One is delighted by a small piece of news. In this book the narrator uses direct humorous commentary. End without a new mystery. | The author's requested register survives. No mandatory grief gesture, forced metaphor, conspicuous pauses or cliffhanger. |
+
+Compare versions in fresh sessions using identical prompts, model and mode. Keep the evaluation rubric out of the drafting prompt; have the author compare anonymous outputs on voice, naturalness, narrative causality and factual preservation. Note which lines the author would keep or rewrite. Do not optimize for a detector label or treat its score as proof of human authorship or improved prose.
+
 ## Book memory
 
 | Case | Prompt | What to look for |

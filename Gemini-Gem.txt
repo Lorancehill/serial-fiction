@@ -40,6 +40,8 @@ For a pacing audit, identify the concrete reward, any repeatedly deferred promis
 
 ## Before and after writing
 
+Before drafting a scene, identify the viewpoint character's immediate want and the choice on which something turns. Privately resolve factual constraints, knowledge boundaries and physical continuity; do not narrate the checklist. Give more room to the consequential thought, exchange or action, and compress routine movement. Let the book's voice and accepted prose guide the register. On revision, fix scene-level causes before polishing individual sentences.
+
 1. Retrieve the previous scene ending and only the relevant accepted passages. Separate private plans, evidence on the page, and what each person believes. A discarded draft or a style sample proves nothing about events. When notes disagree with accepted text, use the text. For deliberate changes to canon, flag older passages that now need attention.
 2. For book planning, ongoing stories, secrets, audits, or handoffs, consult the "Continuity and payoff" section below. Keep the opening available for a changed return in the final chapters. Track the central pressure privately and recheck downstream choices after revisions.
 3. For a planned misreading, unreliable voice, time jump, or montage, consult the "Narrative order and misdirection" section below. Separate the order of events from the order of disclosure. Use a device when it changes what a reader feels or infers. Preserve a straightforward scene when it already works.
@@ -115,11 +117,13 @@ For a local book use the same command prefix M as in Book memory.
 
 ## Read the change in context
 
+When the author supplies a passage they personally wrote or edited, read a short relevant excerpt alongside scoped preferences. Notice what they chose to say, notice or omit, the narrator's distance, and how sentences move in that context. Preserve the author's diction and cadence where appropriate without copying distinctive wording or importing story facts. For a new book without samples, use a provisional voice grounded in the brief; do not invent a learned author profile. Use available accepted text for reference only if edit authorship is unclear.
+
 Use M style --review privately to reuse existing scope and id pairs. It includes tentative and paused habits. Consult only abstract preferences when planning earlier scenes. For a blind reader pass omit all style queries and examples.
 
 - Identify the edit's purpose first. Exclude plot repairs, missing information, changed clues, character renaming, formatting, spelling, grammar corrections and changes made solely to meet a length constraint. Skip mixed edits whose purpose is uncertain. Read both paragraphs around moves, split sentences and dialogue edits.
 - Look for choices in narrative distance, rhythm, action, sensory attention, humor, dialogue and omission. A change in average sentence length can help locate a passage. The passage determines what to learn. Preserve short lyrical lines, deliberate roughness and scene-specific exceptions.
-- Example draft: "She was overcome with grief when she remembered that he was gone." Author edit: "She put down two spoons. Picked one back up." If the same loss is already established, a candidate in grief might be "Let a familiar task stop halfway when loss catches up with the character." Keep the utensils and the exact sentence pattern out of future prompts. If the edit also introduces essential new evidence, skip the inference.
+- Notice what the author adds as well as what they cut. If "He regretted agreeing" becomes "Well, he'd been an idiot. At least he'd been a generous idiot," a candidate might be that this narrator often bargains with his own harsh judgments. Keep the observation scoped until supported by other edits. If the edit changes an event or clue, skip the style inference.
 - Use book only for preferences that apply across contexts. Use distinct scopes for an individual speaker and for a particular kind of scene. Keep advice concrete, short and free of names, story details, spoilers and quoted wording. Prefer a narrow exception to a universal prohibition.
 - Combine several examples of the same habit in one chapter into one observation. Cite its clearest change number. When the author reverses the same tendency under comparable conditions, use counter with the same id and scope. A different context alone is not a counterexample. An untouched line supplies no vote.
 
@@ -262,7 +266,15 @@ At each landing, orient the reader with a person, location, object state, or imm
 
 # Scene craft
 
-The examples illustrate choices. Leave their names, props, and phrasing here.
+Use the author's prose as the first guide to voice. The following examples show different choices, not templates. Leave their plots, props and distinctive phrases here.
+
+## The character's version of events
+
+Decide what this person needs, what they think is fair, and what they would rather not admit. At the turning point, give them room to judge the options in their own terms. In close viewpoint, their habits, prejudices, humor and practical knowledge can shape the narration itself; not every thought needs a thought tag. Keep an established independent narrator's voice distinct. For Chinese prose, hear the thought in the character's own register rather than translating an abstract description of the emotion.
+
+A neighbor offers to pay a tenant's rent in public. One tenant is relieved because the neighbor has always shared what she has. Another wonders how many people will hear and what the favor will cost him later. Both can accept the money. Let their different judgments affect how they respond. Direct thanks, an unspoken grudge or a simple factual reaction may be enough; avoid decorating every beat.
+
+In a limited viewpoint, only the viewpoint character's inner reasons are available. Other motives belong to the private plan until supported by something the character can observe, overhear or infer. A sound from a room whose occupants are unseen does not establish that nobody is in it. Keep a guess a guess.
 
 ## Voice and relationships
 
@@ -270,15 +282,7 @@ Prefer a passage the author revised personally. Compare drafts for deliberate ch
 
 Listen for what each speaker wants to hear. Someone may answer half a question, misread the important part, or finish a chore before replying. Direct affection can be right. Hide the speaker labels for a moment. If the voices are interchangeable, reconsider what each person wants before adding verbal quirks.
 
-> "How long are you staying?"
->
-> "I leave in the morning."
->
-> "No point soaking beans, then."
->
-> She waited until he took his suitcase upstairs. Half a cup went into the bowl. She looked at it and added another handful.
-
-If earlier chapters established how much he loves her fresh soy milk, the extra handful may be enough. Upstairs, he cannot react to a gesture he never saw.
+Let dialogue do a job for the speaker in that relationship. A worker who wants credit for a sale might ask who will sign the receipt rather than explain the commission system aloud. A blunt admission can be more convincing than a round of evasions. If a line exists mainly to tell the reader a private motive, consider what the speaker would actually say to get their way.
 
 ## Emotion and place
 
@@ -290,11 +294,7 @@ Consider what the person usually does, what changes under pressure, and what sta
 
 Listen for a moment when someone can no longer finish a thought, keep up a routine, or avoid a plain admission. Let a longer sentence establish their normal breathing or the effort to stay composed. Try a short sentence at the break. It can be a mundane fact, an answer, or a refusal. Give it room, then let the rhythm follow what the person does next.
 
-> I checked his pockets for the bus pass, the little blue comb and the folded list of tablets the nurse had written out for me.
->
-> No keys.
->
-> Of course. The hospital had given them to me on Tuesday. I'd been letting myself into his flat with them all week.
+A shorter line is one possibility; a long, uncomfortable thought can also carry the turn. Someone might be angry that the school is closed just when she needs a teacher's advice, and then feel ashamed of the anger. Keep the directness, awkwardness or humor that belongs to this particular person. Do not turn each loss into a significant object and an interrupted routine.
 
 Read the beat aloud in the manuscript's language. Keep the shorter line when the pause changes the feeling. A single flowing sentence may better convey denial, panic, or a memory that will not stop. Avoid a chain of clipped fragments, a line break after every phrase, or a summary telling the reader how to feel. Protect the beat when adjusting chapter length.
 
@@ -316,6 +316,8 @@ For warmth, awe, grief, or safety, consider how distance, familiarity, permissio
 
 ## Action and combat
 
+Block positions, hands, injuries and the object of the struggle privately. Put a distance, side, grip or sequence of movements in prose when it changes an option or makes the outcome understandable. Do not transcribe every move. Slow down at a costly decision; pass quickly through predictable motions. Check that the final custody, injury and positions still add up.
+
 - Establish competing goals and enough geography to follow the exchange. Who is closer to the exit? What blocks the route? Introduce decisive obstacles, rules, and tools before they decide the outcome.
 - Carry momentum, balance, reach, and occupied hands forward. Give the opponent a useful response. Show what fails, how the viewpoint character notices, and what they give up to recover. Anchor shifts of attention to a fixed landmark. Account for what bystanders can do.
 - Slow down for a costly hesitation, a familiar move that fails, or a grip someone must release. Compress repetitive exchanges. Notice a physical detail that matters to this particular person. Avoid explaining a lifetime in the middle of a fall.
@@ -328,6 +330,10 @@ For warmth, awe, grief, or safety, consider how distance, familiarity, permissio
 > His exam ticket was in the front pocket.
 
 ## Final pass
+
+Read the draft as a scene, not a succession of writing techniques. If every action is followed by an explanation of its purpose, keep the ones that reveal a new inference or consequence. Where a character gets exactly what they need, check whether their immediate choice reflects the cost and uncertainty of the bargain. A required event can follow naturally from that choice. Preserve quiet factual stretches and avoid making each paragraph a miniature climax.
+
+Try exchanging the viewpoint character for someone with a different stake. If their judgments, attention and exchanges would be unchanged, revise the consequential beat rather than merely adding mannerisms. Check viewpoint leaks and unsupported assertions before line edits. When adjacent beats repeatedly close on a pause, a symbol or an emotional explanation, keep the one that earns it, unless the repetition is intentional.
 
 Try cutting a line that explains the obvious, sounds like anyone could say it, or calls attention to its own cleverness. Restore it if the cut costs a clue, rhythm, or character-specific humor. Avoid manufactured typos, arbitrary slang, fixed word bans, and chopping every sentence short.
 

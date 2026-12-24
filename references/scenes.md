@@ -1,6 +1,14 @@
 # Scene craft
 
-The examples illustrate choices. Leave their names, props, and phrasing here.
+Use the author's prose as the first guide to voice. The following examples show different choices, not templates. Leave their plots, props and distinctive phrases here.
+
+## The character's version of events
+
+Decide what this person needs, what they think is fair, and what they would rather not admit. At the turning point, give them room to judge the options in their own terms. In close viewpoint, their habits, prejudices, humor and practical knowledge can shape the narration itself; not every thought needs a thought tag. Keep an established independent narrator's voice distinct. For Chinese prose, hear the thought in the character's own register rather than translating an abstract description of the emotion.
+
+A neighbor offers to pay a tenant's rent in public. One tenant is relieved because the neighbor has always shared what she has. Another wonders how many people will hear and what the favor will cost him later. Both can accept the money. Let their different judgments affect how they respond. Direct thanks, an unspoken grudge or a simple factual reaction may be enough; avoid decorating every beat.
+
+In a limited viewpoint, only the viewpoint character's inner reasons are available. Other motives belong to the private plan until supported by something the character can observe, overhear or infer. A sound from a room whose occupants are unseen does not establish that nobody is in it. Keep a guess a guess.
 
 ## Voice and relationships
 
@@ -8,15 +16,7 @@ Prefer a passage the author revised personally. Compare drafts for deliberate ch
 
 Listen for what each speaker wants to hear. Someone may answer half a question, misread the important part, or finish a chore before replying. Direct affection can be right. Hide the speaker labels for a moment. If the voices are interchangeable, reconsider what each person wants before adding verbal quirks.
 
-> "How long are you staying?"
->
-> "I leave in the morning."
->
-> "No point soaking beans, then."
->
-> She waited until he took his suitcase upstairs. Half a cup went into the bowl. She looked at it and added another handful.
-
-If earlier chapters established how much he loves her fresh soy milk, the extra handful may be enough. Upstairs, he cannot react to a gesture he never saw.
+Let dialogue do a job for the speaker in that relationship. A worker who wants credit for a sale might ask who will sign the receipt rather than explain the commission system aloud. A blunt admission can be more convincing than a round of evasions. If a line exists mainly to tell the reader a private motive, consider what the speaker would actually say to get their way.
 
 ## Emotion and place
 
@@ -28,11 +28,7 @@ Consider what the person usually does, what changes under pressure, and what sta
 
 Listen for a moment when someone can no longer finish a thought, keep up a routine, or avoid a plain admission. Let a longer sentence establish their normal breathing or the effort to stay composed. Try a short sentence at the break. It can be a mundane fact, an answer, or a refusal. Give it room, then let the rhythm follow what the person does next.
 
-> I checked his pockets for the bus pass, the little blue comb and the folded list of tablets the nurse had written out for me.
->
-> No keys.
->
-> Of course. The hospital had given them to me on Tuesday. I'd been letting myself into his flat with them all week.
+A shorter line is one possibility; a long, uncomfortable thought can also carry the turn. Someone might be angry that the school is closed just when she needs a teacher's advice, and then feel ashamed of the anger. Keep the directness, awkwardness or humor that belongs to this particular person. Do not turn each loss into a significant object and an interrupted routine.
 
 Read the beat aloud in the manuscript's language. Keep the shorter line when the pause changes the feeling. A single flowing sentence may better convey denial, panic, or a memory that will not stop. Avoid a chain of clipped fragments, a line break after every phrase, or a summary telling the reader how to feel. Protect the beat when adjusting chapter length.
 
@@ -54,6 +50,8 @@ For warmth, awe, grief, or safety, consider how distance, familiarity, permissio
 
 ## Action and combat
 
+Block positions, hands, injuries and the object of the struggle privately. Put a distance, side, grip or sequence of movements in prose when it changes an option or makes the outcome understandable. Do not transcribe every move. Slow down at a costly decision; pass quickly through predictable motions. Check that the final custody, injury and positions still add up.
+
 - Establish competing goals and enough geography to follow the exchange. Who is closer to the exit? What blocks the route? Introduce decisive obstacles, rules, and tools before they decide the outcome.
 - Carry momentum, balance, reach, and occupied hands forward. Give the opponent a useful response. Show what fails, how the viewpoint character notices, and what they give up to recover. Anchor shifts of attention to a fixed landmark. Account for what bystanders can do.
 - Slow down for a costly hesitation, a familiar move that fails, or a grip someone must release. Compress repetitive exchanges. Notice a physical detail that matters to this particular person. Avoid explaining a lifetime in the middle of a fall.
@@ -66,5 +64,9 @@ For warmth, awe, grief, or safety, consider how distance, familiarity, permissio
 > His exam ticket was in the front pocket.
 
 ## Final pass
+
+Read the draft as a scene, not a succession of writing techniques. If every action is followed by an explanation of its purpose, keep the ones that reveal a new inference or consequence. Where a character gets exactly what they need, check whether their immediate choice reflects the cost and uncertainty of the bargain. A required event can follow naturally from that choice. Preserve quiet factual stretches and avoid making each paragraph a miniature climax.
+
+Try exchanging the viewpoint character for someone with a different stake. If their judgments, attention and exchanges would be unchanged, revise the consequential beat rather than merely adding mannerisms. Check viewpoint leaks and unsupported assertions before line edits. When adjacent beats repeatedly close on a pause, a symbol or an emotional explanation, keep the one that earns it, unless the repetition is intentional.
 
 Try cutting a line that explains the obvious, sounds like anyone could say it, or calls attention to its own cleverness. Restore it if the cut costs a clue, rhythm, or character-specific humor. Avoid manufactured typos, arbitrary slang, fixed word bans, and chopping every sentence short.

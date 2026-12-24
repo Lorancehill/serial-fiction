@@ -14,11 +14,13 @@ For a local book use the same command prefix M as in Book memory.
 
 ## Read the change in context
 
+When the author supplies a passage they personally wrote or edited, read a short relevant excerpt alongside scoped preferences. Notice what they chose to say, notice or omit, the narrator's distance, and how sentences move in that context. Preserve the author's diction and cadence where appropriate without copying distinctive wording or importing story facts. For a new book without samples, use a provisional voice grounded in the brief; do not invent a learned author profile. Use available accepted text for reference only if edit authorship is unclear.
+
 Use M style --review privately to reuse existing scope and id pairs. It includes tentative and paused habits. Consult only abstract preferences when planning earlier scenes. For a blind reader pass omit all style queries and examples.
 
 - Identify the edit's purpose first. Exclude plot repairs, missing information, changed clues, character renaming, formatting, spelling, grammar corrections and changes made solely to meet a length constraint. Skip mixed edits whose purpose is uncertain. Read both paragraphs around moves, split sentences and dialogue edits.
 - Look for choices in narrative distance, rhythm, action, sensory attention, humor, dialogue and omission. A change in average sentence length can help locate a passage. The passage determines what to learn. Preserve short lyrical lines, deliberate roughness and scene-specific exceptions.
-- Example draft: "She was overcome with grief when she remembered that he was gone." Author edit: "She put down two spoons. Picked one back up." If the same loss is already established, a candidate in grief might be "Let a familiar task stop halfway when loss catches up with the character." Keep the utensils and the exact sentence pattern out of future prompts. If the edit also introduces essential new evidence, skip the inference.
+- Notice what the author adds as well as what they cut. If "He regretted agreeing" becomes "Well, he'd been an idiot. At least he'd been a generous idiot," a candidate might be that this narrator often bargains with his own harsh judgments. Keep the observation scoped until supported by other edits. If the edit changes an event or clue, skip the style inference.
 - Use book only for preferences that apply across contexts. Use distinct scopes for an individual speaker and for a particular kind of scene. Keep advice concrete, short and free of names, story details, spoilers and quoted wording. Prefer a narrow exception to a universal prohibition.
 - Combine several examples of the same habit in one chapter into one observation. Cite its clearest change number. When the author reverses the same tendency under comparable conditions, use counter with the same id and scope. A different context alone is not a counterexample. An untouched line supplies no vote.
 
