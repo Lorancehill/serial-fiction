@@ -31,7 +31,7 @@ Read [The Second Line](examples/second-line.md) for a guild trial, a public win,
 
 ## Get started
 
-Choose one format. Both use the same writing rules. The local workspace adds persistent memory. The instructions and examples are in English. Ask for prose in your preferred language or supply a manuscript to continue.
+Choose the format that matches your client. All formats use the same core writing rules. The local workspace adds persistent memory. The instructions and examples are in English. Ask for prose in your preferred language or supply a manuscript to continue.
 
 ### Recommended for a long book
 
@@ -43,7 +43,25 @@ From a clone of this repository, run `python3 tools/new_book.py ../my-book` once
 
 You can also place existing numbered, accepted text files in `chapters/` and ask the agent to index them. The agent reads the prose and records changes. The local tool checks exact evidence and retrieves records across sessions. It runs on demand and does not watch files in the background. See the [workspace guide](docs/book-memory.md) and [research notes](docs/memory-research.md).
 
-### Gemini on the web
+### Gemini Apps custom Skill (web or desktop)
+
+Use the script-free Skill if your Gemini Apps client shows **Customize > Skills**. From a local clone of this repository, run:
+
+```bash
+python3 tools/build_gemini_web.py ../serial-fiction-web
+```
+
+This creates a new folder containing only `SKILL.md`. In Gemini Apps, go to **Customize > Skills > Create > Upload**, select that Markdown file, upload it without additional files, and create the Skill. In a fresh chat, select `serial-fiction-web` from the `@` menu, or use the Skill's **Use now** action when present. A typed name is not evidence that the Skill was selected. Do not upload the full local repository or any Python helper to this host. UI labels and feature availability differ by client.
+
+For a reversible upgrade, keep the existing Skill and give the new build a distinct name:
+
+```bash
+python3 tools/build_gemini_web.py ../serial-fiction-web-trial --name serial-fiction-web-trial
+```
+
+Select the new name explicitly. Verify that the client accepts the text and that a real writing request produces a response before replacing an older Skill. Keep the old Skill or an export for rollback until the new one is verified. The script-free build cannot run the local SQLite archive or length counter. Carry the author-approved handoff and relevant text between chats yourself, and keep the canonical book private. See the [desktop compatibility and writing trial](docs/gemini-apps-evaluation.md) for the observed selection and the mixed quality results.
+
+### Gemini on the web: custom Gem
 
 Create a custom Gem in [Gemini](https://gemini.google.com/). Paste the contents of [Gemini-Gem.txt](Gemini-Gem.txt) into the instructions field and save. The file is self-contained. See [Google's guide to custom Gems](https://support.google.com/gemini/answer/15235603?hl=en).
 
@@ -120,9 +138,9 @@ In local mode, reopen the same book workspace and ask the agent to resume. In ha
 
 Use fictional examples in issues and pull requests. Include the input, the actual result, and the fact or choice you expected the assistant to preserve. Keep private manuscripts outside this repository.
 
-Edit the skill or its reference files first. Run `python3 tools/build_gem.py` to refresh the Gem, then `python3 tests/check.py` to verify local links and check for drift. Both commands use only the Python standard library. Test the relevant prompts separately to assess writing quality. For a reproducible long-form Chinese text regression, see the [public-domain novel evaluation](docs/real-chinese-evaluation.md).
+Edit the skill or its reference files first. Run `python3 tools/build_gem.py` to refresh the Gem, then `python3 tests/check.py` to verify local links and check for drift. Both commands use only the Python standard library. If a native memory or style reference changes, review its script-free adaptation in `tools/gemini_web/` before updating the pinned source hash. The tests build the actual Apps upload folder and verify that it has no executable helpers. Test the relevant prompts separately to assess writing quality. For a reproducible long-form Chinese text regression, see the [public-domain novel evaluation](docs/real-chinese-evaluation.md).
 
-This is an early prototype. Its behavior has not been benchmarked on Gemini.
+This is an early prototype. Small Gemini trials have been recorded, but its writing quality has not been established by a representative benchmark.
 
 ## License
 
