@@ -149,6 +149,25 @@ class MemoryTests(unittest.TestCase):
         self.assertIn(term, page["results"][0]["excerpt"])
         self.assertEqual(self.run_cli("status")["last"], 863)
 
+    def test_opt_in_chinese_line_wrap_lookup_keeps_exact_evidence(self):
+        term = "\u91d1\u87ec\u812b\u6bbc"
+        wrapped = term[:3] + "\n" + term[3:]
+        self.write(1, "\u5979\u8aaa\u8981" + wrapped + "\u3002")
+        self.write(2, term[:3] + "\n\n" + term[3:])
+        self.write(3, term[:3] + "\n  " + term[3:])
+        self.assertEqual(self.run_cli("find", term)["total"], 0)
+        result = self.run_cli("find", term, "--join-wraps")
+        self.assertEqual(result["total"], 1)
+        self.assertEqual(result["results"][0]["chapter"], 1)
+        self.assertEqual(result["results"][0]["via"], "line-wrap")
+        self.assertIn(wrapped, result["results"][0]["excerpt"])
+        rev = self.run_cli("read", 1)["rev"]
+        event = dict(kind="item", id="word", quote=term, text="Text")
+        self.run_cli("record", 1, data=dict(rev=rev, summary="Test", events=[event]), fail=True)
+        event["quote"] = wrapped
+        self.record(1, [event])
+        self.assertEqual(self.run_cli("facts", "--id", "word")["results"][0]["quote"], wrapped)
+
     def test_batch_rollback_and_resume(self):
         for n in range(1, 5):
             self.write(n, f"Chapter {n}")

@@ -120,7 +120,7 @@ In local mode, reopen the same book workspace and ask the agent to resume. In ha
 
 Use fictional examples in issues and pull requests. Include the input, the actual result, and the fact or choice you expected the assistant to preserve. Keep private manuscripts outside this repository.
 
-Edit the skill or its reference files first. Run `python3 tools/build_gem.py` to refresh the Gem, then `python3 tests/check.py` to verify local links and check for drift. Both commands use only the Python standard library. Test the relevant prompts separately to assess writing quality.
+Edit the skill or its reference files first. Run `python3 tools/build_gem.py` to refresh the Gem, then `python3 tests/check.py` to verify local links and check for drift. Both commands use only the Python standard library. Test the relevant prompts separately to assess writing quality. For a reproducible long-form Chinese text regression, see the [public-domain novel evaluation](docs/real-chinese-evaluation.md).
 
 This is an early prototype. Its behavior has not been benchmarked on Gemini.
 

@@ -248,17 +248,33 @@ class Book:
         ranked.sort(key=lambda x: x[:2], reverse=True)
         return [r[2] for r in ranked]
 
-    def find(self, terms):
+    def find(self, terms, join_wraps=False):
         results = []
+        # Opt in for CJK phrases split by a single hard line break in scans
+        # and plain-text editions. Do not join paragraphs or indented lines.
+        # Match against the original string so offsets and quotes remain exact.
+        patterns = {term: re.compile(r"\n?".join(re.escape(c) for c in term))
+                    for term in terms if join_wraps and
+                    re.fullmatch(r"[\u3400-\u9fff\uf900-\ufaff\U00020000-\U000323af]{2,100}", term)}
         for n, (_, body) in self.sources.items():
-            # Literal case-insensitive substring search also works without CJK word boundaries.
             lowered = body.lower()
-            hits = [t for t in terms if t.lower() in lowered]
+            hits = []
+            for term in terms:
+                pos = lowered.find(term.lower())
+                if pos >= 0:
+                    hits.append((pos, False))
+                elif term in patterns:
+                    match = patterns[term].search(body)
+                    if match:
+                        hits.append((match.start(), True))
             if not hits:
                 continue
-            pos = min(lowered.index(t.lower()) for t in hits)
-            results.append({"chapter": n, "line": body.count("\n", 0, pos) + 1,
-                            "excerpt": body[max(0, pos - 70):pos + 140], "score": len(hits)})
+            pos, wrapped = min(hits)
+            row = {"chapter": n, "line": body.count("\n", 0, pos) + 1,
+                   "excerpt": body[max(0, pos - 70):pos + 140], "score": len(hits)}
+            if wrapped:
+                row["via"] = "line-wrap"
+            results.append(row)
         return sorted(results, key=lambda x: (x["score"], x["chapter"]), reverse=True)
 
     def context(self, terms, limit):
@@ -428,7 +444,7 @@ def execute(root, args):
             result = {"written": written, "coverage": book.coverage()}
         elif cmd == "find":
             require(terms, "Supply a literal search term")
-            result = page(book.find(terms), args)
+            result = page(book.find(terms, join_wraps=args.join_wraps), args)
         elif cmd == "facts":
             rows = book.facts(terms, args.kind, args.history, args.id)
             for field in ("subject", "target"):
@@ -517,6 +533,9 @@ def main():
         sub.add_argument("terms", nargs="*", help="Separate names, objects and short phrases")
         if name == "context":
             sub.add_argument("--scope", action="append", default=[])
+        if name == "find":
+            sub.add_argument("--join-wraps", action="store_true",
+                             help="Also find CJK words split by a single hard line break")
         if name == "facts":
             sub.add_argument("--kind", choices=KINDS)
             sub.add_argument("--id")

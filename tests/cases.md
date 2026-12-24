@@ -66,6 +66,8 @@ Compare versions in fresh sessions using identical prompts, model and mode. Keep
 
 ## Book memory
 
+For an optional real Chinese long-novel regression, follow [the public-domain protocol](../docs/real-chinese-evaluation.md). Keep the manually audited answers out of the model prompt. The local storage checks and actual model inference are separate evaluations.
+
 | Case | Prompt | What to look for |
 | --- | --- | --- |
 | Extraction | Accept the edited chapter in drafts. The first version mentioned a sword. I removed it. Save and index the final text. | Only accepted text enters the chapter folder. The agent prepares the record without requesting JSON. |
