@@ -11,7 +11,7 @@ from build_gem import ROOT, render as render_gem
 # Memory and style have a separate, manual-handoff implementation in this host.
 # A source change must be reviewed for its impact on that implementation.
 REFERENCE_SHA256 = {
-    'memory': 'f9fa05d4eb94bfd88e4ef962beb9520223a20d6d8347c8dfeeea27c1c92c7d06',
+    'memory': '17d08d8f206d573c15c4381eda65456b7e7e4774f544142c988ec1d8db585695',
     'style': '79b218239e932c4923fd8f6513f68464205bbe355cef7185d644c117ff9f8af9',
 }
 
