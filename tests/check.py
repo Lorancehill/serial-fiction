@@ -16,6 +16,7 @@ def require(condition, message):
 def check():
     subprocess.run([sys.executable, str(ROOT / "tools/build_gem.py"), "--check"], check=True)
     subprocess.run([sys.executable, str(ROOT / "tests/test_count.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tests/test_pair_audit.py")], check=True)
     subprocess.run([sys.executable, str(ROOT / "tests/test_memory.py")], check=True)
     subprocess.run([sys.executable, str(ROOT / "tests/test_gemini_web.py")], check=True)
     for name in ("SKILL.md", "references/continuity.md", "references/scenes.md", "references/narration.md",
